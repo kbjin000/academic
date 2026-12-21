@@ -692,3 +692,39 @@ body {
   clear: both;
   width: 100%;
 }
+
+/* The site title and the responsive menu occupy opposite sides of the header. */
+.masthead__menu {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 2vw, 1.25rem);
+}
+.masthead__brand {
+  flex: none;
+  padding: 0.5rem 0;
+  font-weight: 700;
+  white-space: nowrap;
+}
+#site-nav {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+#site-nav > .visible-links {
+  flex: none;
+  margin-left: auto;
+}
+#site-nav > .visible-links > li:first-child {
+  font-weight: inherit;
+}
+#site-nav > .greedy-nav__toggle {
+  position: static;
+  flex: none;
+}
+
+/* The shared search field indicates focus with its underline. */
+#main .archive-search input:focus {
+  outline: none;
+  box-shadow: none;
+}
