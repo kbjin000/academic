@@ -18,7 +18,7 @@ body {
   padding: $masthead-height 0 0;
   padding-bottom: 9em;
   font-family: $global-font-family;
-  line-height: 1.5;
+  line-height: 1.7;
 
   &.overflow--hidden {
     /* when primary navigation is visible, the content in the background won't scroll */
@@ -28,7 +28,7 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   margin: 2em 0 0.5em;
-  line-height: 1.2;
+  line-height: 1.4;
   font-family: $header-font-family;
   font-weight: bold;
 }
@@ -365,3 +365,4 @@ b, i, strong, em, blockquote, p, q, span, figure, img, h1, h2, header, input, a,
       display: none;
     }
   }
+html[lang="ko"] { body { word-break: keep-all; overflow-wrap: anywhere; } h1,h2,h3,h4,h5,h6 { letter-spacing: -0.025em; } }

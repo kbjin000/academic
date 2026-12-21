@@ -1,7 +1,7 @@
 ---
 layout: archive
 permalink: /year-archive/
-title: "Blog posts"
+title: "블로그"
 author_profile: true
 redirect_from:
   - /wordpress/blog-posts/
@@ -17,3 +17,7 @@ redirect_from:
   {% endif %}
   {% include archive-single.html %}
 {% endfor %}
+
+{% if site.posts.size == 0 %}
+<p>등록 예정입니다.</p>
+{% endif %}

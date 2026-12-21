@@ -1,6 +1,6 @@
 ---
 layout: archive
-title: "Posts by Collection"
+title: "자료 유형별 목록"
 permalink: /collection-archive/
 author_profile: true
 ---
@@ -12,7 +12,7 @@ author_profile: true
   {% unless collection.output == false or collection.label == "posts" %}
     {% capture label %}{{ collection.label }}{% endcapture %}
     {% if label != written_label %}
-      <h2 id="{{ label | slugify }}" class="archive__subtitle">{{ label }}</h2>
+      <h2 id="{{ label | slugify }}" class="archive__subtitle">{% case label %}{% when "publications" %}연구 실적{% when "talks" %}학술 발표{% when "teaching" %}강의{% when "portfolio" %}프로젝트{% else %}{{ label }}{% endcase %}</h2>
       {% capture written_label %}{{ label }}{% endcapture %}
     {% endif %}
   {% endunless %}

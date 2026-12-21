@@ -1,6 +1,6 @@
 ---
 layout: archive
-title: "Portfolio"
+title: "프로젝트"
 permalink: /portfolio/
 author_profile: true
 ---
@@ -12,3 +12,7 @@ author_profile: true
   {% include archive-single.html %}
 {% endfor %}
 
+
+{% if site.portfolio.size == 0 %}
+<p>등록 예정입니다.</p>
+{% endif %}
