@@ -686,3 +686,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Clear the theme’s floated content before the next/previous navigation. */
+#main nav.record-pagination {
+  clear: both;
+  width: 100%;
+}
