@@ -5,13 +5,14 @@ permalink: /portfolio/
 author_profile: true
 ---
 
-<p>공간 데이터, 지도, 도시 분석 및 설계 연구 프로젝트를 소개합니다. 현재 프로젝트는 실제 수행 실적이 아닌 구성 예시입니다.</p>
+<p class="archive-intro">지방자치단체 및 공공기관과 협력하는 연구 프로젝트를 정리합니다. 현재 목록의 기간과 기관명은 디자인 확인용 가상 정보이며 실제 수행 실적이 아닙니다.</p>
 
 
 {% include base_path %}
 
 
-{% for post in site.portfolio %}
+{% assign projects = site.portfolio | sort: "date" | reverse %}
+{% for post in projects %}
   {% include archive-single.html %}
 {% endfor %}
 

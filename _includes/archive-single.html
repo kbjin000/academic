@@ -6,58 +6,65 @@
   {% assign teaser = site.teaser %}
 {% endif %}
 
-{% if post.id %}
-  {% assign title = post.title | markdownify | remove: "<p>" | remove: "</p>" %}
-{% else %}
-  {% assign title = post.title %}
-{% endif %}
+{% assign title = post.title | escape %}
+{% assign heading_level = 'h2' %}
+{% if post.collection == 'publications' or post.collection == 'posts' %}{% assign heading_level = 'h3' %}{% endif %}
 
-<div class="{{ include.type | default: "list" }}__item">
+<div class="{{ include.type | default: 'list' }}__item record-{{ post.collection | default: 'posts' }}">
   <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
     {% if include.type == "grid" and teaser %}
       <div class="archive__item-teaser">
-        <img src=
-          {% if teaser contains "://" %}
-            "{{ teaser }}"
-          {% else %}
-            "{{ teaser | prepend: "/images/" | prepend: base_path }}"
-          {% endif %}
-          alt="">
+        <img src="{% if teaser contains '://' %}{{ teaser }}{% else %}{{ teaser | prepend: '/images/' | prepend: base_path }}{% endif %}" alt="">
       </div>
     {% endif %}
 
-    <h2 class="archive__item-title" itemprop="headline">
+    <{{ heading_level }} class="archive__item-title" itemprop="headline">
       {% if post.link %}
         <a href="{{ post.link }}">{{ title }}</a> <a href="{{ base_path }}{{ post.url }}" rel="permalink"><i class="fa fa-link" aria-hidden="true" title="permalink"></i><span class="sr-only">고유 링크</span></a>
       {% else %}
         <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ title }}</a>
       {% endif %}
-    </h2>
-    
+    </{{ heading_level }}>
+
+    {% if post.collection == 'publications' %}
+      <p class="record-meta">
+        {% if post.venue %}{{ post.venue }}{% endif %}{% if post.date %}{% if post.venue %} · {% endif %}{{ post.date | date: '%Y' }}{% endif %}
+        {% if post.volume %} · {{ post.volume }}{% endif %}
+      </p>
+    {% elsif post.collection == 'teaching' %}
+      {% if post.type or post.semester %}<p class="record-meta">{{ post.type }}{% if post.type and post.semester %} · {% endif %}{{ post.semester }}</p>{% endif %}
+    {% elsif post.collection != 'portfolio' and post.date %}
+      <p class="record-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>{% if post.topic %} · {{ post.topic }}{% endif %}</p>
+    {% endif %}
+
+    {% if post.excerpt %}
+      <div class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}</div>
+    {% endif %}
+
+    {% if post.collection == 'teaching' and post.goals %}
+      <div class="record-goals">
+        <h4>학습목표</h4>
+        <ul>
+          {% for goal in post.goals %}<li>{{ goal }}</li>{% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+    {% if post.collection == 'portfolio' %}
+      <dl class="record-project-meta">
+        {% if post.period %}<div><dt>수행기간</dt><dd>{{ post.period }}</dd></div>{% endif %}
+        {% if post.client %}<div><dt>발주처</dt><dd>{{ post.client }}</dd></div>{% endif %}
+      </dl>
+    {% endif %}
+
     {% if post.read_time %}
-      <p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
+      <p class="record-meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
     {% endif %}
 
-        {% if post.collection == 'teaching' %}
-          <p> {{ post.type }}, <i>{{ post.venue }}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }} </p>
-        {% elsif post.collection == 'publications' %}
-          <p>게재: <i>{{ post.venue }}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }} </p>
-        {% elsif post.date %}
-         <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ post.date | default: "1900-01-01" | date_to_xmlschema }}">{{ post.date | default: "1900-01-01" | date: "%Y년 %m월 %d일" }}</time></p>
-        {% endif %}
-
-    {% if post.excerpt and site.read_more != 'enabled' %}
-    <div class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}</div>
-    {% elsif post.excerpt and site.read_more == 'enabled' %}
-    <div class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}<p><strong><a href="{{ base_path }}{{ post.url }}" rel="permalink">더 보기</a></strong></p></div>
-    {% endif %}
-    
     {% include /components/citations.html
         citation=post.citation
         paperurl=post.paperurl
         slidesurl=post.slidesurl
         bibtexurl=post.bibtexurl
-    %}    
-
+    %}
   </article>
 </div>
