@@ -36,3 +36,124 @@
     "layout/archive",
     "layout/sidebar"
 ;
+
+/* URBANHIVE_LAB: neutral text links, plain section titles and profile spacing. */
+#main a:not(.btn):not(.header-link):not(.anchorjs-link) {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+
+  &:hover, &:visited, &:focus {
+    color: inherit;
+    text-decoration: underline;
+  }
+}
+
+.sidebar .author__bio {
+  white-space: pre-line;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+.author__urls li > span {
+  display: block;
+  margin-bottom: 5px;
+  padding: 2px 5px 2px 0;
+  font-size: $type-size-5;
+}
+
+#main .archive .page__title,
+#main .page .page__title,
+#main .page__content h2,
+#main .archive__item-title {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+#main .archive .page__title,
+#main .page .page__title,
+#main .page__content h2 {
+  padding-bottom: 0.5em;
+  border-bottom: 1px solid var(--global-border-color);
+}
+
+#main .archive .list__item {
+  padding: 0.1em 0 0.75em;
+  border-bottom: 1px solid var(--global-border-color);
+}
+
+.publication-controls {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 1.4em 0 0.25em;
+}
+
+.publication-controls button {
+  font: inherit;
+  font-size: 0.75em;
+  padding: 0.28em 0.6em;
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--global-border-color);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.publication-controls button:hover {
+  text-decoration: underline;
+}
+
+.publication-group {
+  margin: 0 0 0.7em;
+}
+
+.publication-group summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7em;
+  padding: 0.65em 0 0.5em;
+  border-bottom: 1px solid var(--global-border-color);
+  cursor: pointer;
+  list-style: none;
+}
+
+.publication-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.publication-group-title {
+  font-size: 1.28em;
+  font-weight: bold;
+}
+
+.publication-count {
+  font-size: 0.74em;
+  font-weight: normal;
+}
+
+.publication-toggle-open,
+.publication-toggle-closed {
+  flex-shrink: 0;
+  font-size: 0.76em;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.publication-group:not([open]) .publication-toggle-open,
+.publication-group[open] .publication-toggle-closed {
+  display: none;
+}
+
+.publication-group-list {
+  padding-left: 0.4em;
+}
+
+#main .publication-group-list > .list__item:last-child {
+  border-bottom: 0;
+}

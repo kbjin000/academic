@@ -7,37 +7,50 @@ author_profile: true
 
 <p>연구 주제와 성과를 분류별로 정리하는 공간입니다. 아래 목록은 표시 형식을 확인하기 위한 예시 논문·저서이며, 실제 연구 실적은 추후 등록합니다.</p>
 
-
 {% if site.author.googlescholar %}
   <div class="wordwrap"><a href="{{site.author.googlescholar}}">Google Scholar 프로필</a>에서도 연구 실적을 확인할 수 있습니다.</div>
 {% endif %}
 
 {% include base_path %}
 
-<!-- New style rendering if publication categories are defined -->
 {% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% include archive-single.html %}
-    {% endfor %}
+  <div class="publication-controls" role="group" aria-label="전체 목록 표시 설정">
+    <button type="button" data-publications-open="true">모두 열기</button>
+    <button type="button" data-publications-open="false">모두 접기</button>
+  </div>
+  {% for category in site.publication_category %}
+    {% assign group = site.publications | where: "category", category[0] | sort: "date" | reverse %}
+    <details class="publication-group" open>
+      <summary>
+        <span class="publication-group-title">{{ category[1].title }} <span class="publication-count">({{ group.size }})</span></span>
+        <span class="publication-toggle-open">접기 <span aria-hidden="true">−</span></span>
+        <span class="publication-toggle-closed">열기 <span aria-hidden="true">+</span></span>
+      </summary>
+      <div class="publication-group-list">
+        {% for post in group %}
+          {% include archive-single.html %}
+        {% else %}
+          <p>등록 예정입니다.</p>
+        {% endfor %}
+      </div>
+    </details>
   {% endfor %}
+  <script>
+    (function () {
+      var groups = document.querySelectorAll(".publication-group");
+      document.querySelectorAll("[data-publications-open]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          groups.forEach(function (group) {
+            group.open = button.getAttribute("data-publications-open") === "true";
+          });
+        });
+      });
+    })();
+  </script>
 {% else %}
   {% for post in site.publications reversed %}
     {% include archive-single.html %}
+  {% else %}
+    <p>등록 예정입니다.</p>
   {% endfor %}
-{% endif %}
-
-
-
-
-{% if site.publications.size == 0 %}
-<p>등록 예정입니다.</p>
 {% endif %}

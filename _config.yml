@@ -23,10 +23,10 @@ repository               : "kbjin000/academic"
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "profile.png"
+  avatar           : "urbanhive-avatar.webp"
   name             :
   pronouns         : # example: "she/her"  
-  bio              :
+  bio              : "도시공간·공간데이터 연구\n지속가능한 도시를 탐구합니다."
   location         : "Earth"
   employer         : "00 대학교"
   uri              : # URL
@@ -58,7 +58,7 @@ author:
   # Social media
   artstation       : # Username
   bluesky          : # Replace this with you Bluesky username
-  facebook         : # Username
+  facebook         : # Full Facebook profile URL
   flickr           : # Username
   foursquare       : # Username
   goodreads        : # Username
@@ -74,12 +74,13 @@ author:
   steam            : # Username
   telegram         : # URL
   tumblr           : # Username
-  twitter          : # Username for X / Twitter
+  twitter          : # Full X profile URL
+  threads          : # Full Threads profile URL
   vine             : # Username
   weibo            : # Username
   wikipedia        : # Username
   xing             : # Username
-  youtube          : # Username
+  youtube          : # Full YouTube channel URL
   zhihu            : # Username
 
 # Publication Category - The following the list of publication categories and their headings
