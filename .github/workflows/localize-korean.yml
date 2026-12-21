@@ -1,113 +1,168 @@
-name: Apply Korean homepage localization
+name: Apply URBANHIVE_LAB homepage update
 on:
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
-  localize:
+  update:
     if: github.repository == 'kbjin000/academic' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - name: Prepare Korean homepage on review branch
+      - name: Prepare title, profile, navigation and illustrative content
         shell: bash
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          import shutil, re, json
+          import json, re
           r = Path('.')
-          def write(p, s):
-              f = r/p
-              f.parent.mkdir(parents=True, exist_ok=True)
-              f.write_text(s, encoding='utf-8')
-          def edit(p, changes):
-              f = r/p
-              s = f.read_text(encoding='utf-8')
+          def read(p): return (r/p).read_text(encoding='utf-8')
+          def write(p,s):
+              f=r/p; f.parent.mkdir(parents=True,exist_ok=True); f.write_text(s,encoding='utf-8')
+          def edit(p,changes):
+              s=read(p)
               for a,b in changes:
-                  s = s.replace(a,b)
+                  if a not in s: raise ValueError(f'Expected template text missing in {p}: {a}')
+                  s=s.replace(a,b,1)
               write(p,s)
-          config = (r/'_config.yml').read_text()
-          assert 'locale                   : "en-US"' in config, 'Configuration is not the unmodified English template; stop for review.'
-          assert 'Your Name / Site Title' in config, 'Configuration already contains personal customization; stop for review.'
-          assert not (r/'_examples').exists(), 'Examples archive already exists; stop for review.'
-          edit('_config.yml', [
-              ('locale                   : "en-US"','locale                   : "ko-KR"'),
-              ('title                    : "Your Name / Site Title"','title                    : "kbjin000 연구 홈페이지"'),
-              ('name                     : &name "Your Name"','name                     : &name "kbjin000"'),
-              ('description              : &description "Your Name\'s academic portfolio"','description              : &description "연구, 학술 활동 및 경력을 소개하는 개인 홈페이지"'),
-              ('url                      : https://academicpages.github.io','url                      : https://kbjin000.github.io'),
-              ('baseurl                  : ""','baseurl                  : "/academic"'),
-              ('repository               : "academicpages/academicpages.github.io"','repository               : "kbjin000/academic"'),
-              ('name             : "Your Sidebar Name"','name             : "kbjin000"'),
-              ('bio              : "Short biography for the left-hand sidebar"','bio              : "연구와 학술 활동을 소개합니다."'),
-              ('location         : "Earth"','location         :'),
-              ('employer         : "Red Brick University"','employer         :'),
-              ('email            : "none@example.org"','email            :'),
-              ('googlescholar    : "https://scholar.google.com/citations?user=PS_CX0AAAAAJ"','googlescholar    :'),
-              ('orcid            : "https://orcid.org/yourorcidurl"','orcid            :'),
-              ('pubmed           : "https://www.ncbi.nlm.nih.gov/pubmed/?term=john+snow"','pubmed           :'),
-              ('github           : "academicpages"','github           : "kbjin000"'),
-              ('bluesky          : "bsky.app"','bluesky          :'),
-              ("title: 'Books'","title: '저서'"),
-              ("title: 'Journal Articles'","title: '학술지 논문'"),
-              ("title: 'Conference Papers'","title: '학술대회 논문'"),
-              ('future                   : true','future                   : false'),
-              ('  - README\n','  - README\n  - README.md\n  - AGENTS.md\n  - _examples\n  - markdown_generator\n  - talkmap\n  - talkmap.ipynb\n  - talkmap_out.ipynb\n  - talkmap.py\n  - scripts\n'),
-              ('timezone: Etc/UTC','timezone: Asia/Seoul')])
-          edit('_data/navigation.yml', [(f'"{a}"',f'"{b}"') for a,b in [('Publications','연구 실적'),('Talks','학술 발표'),('Teaching','강의'),('Portfolio','프로젝트'),('Blog Posts','블로그'),('CV','이력서'),('Guide','사용 안내')]])
-          ui = {'page':'페이지','pagination_previous':'이전','pagination_next':'다음','breadcrumb_home_label':'홈','breadcrumb_separator':'/','toc_label':'목차','ext_link_label':'바로가기','less_than':'미만','minute_read':'분 읽기','share_on_label':'공유하기','meta_label':None,'tags_label':'태그:','categories_label':'분류:','date_label':'게시일:','comments_label':'댓글 남기기','comments_title':'댓글','more_label':'더 보기','related_label':'관련 글','follow_label':'팔로우:','feed_label':'RSS 피드','powered_by':'제작 기반:','website_label':'웹사이트','email_label':'이메일','recent_posts':'최근 글','site_map':'사이트맵','undefined_wpm':'읽기 속도 설정이 필요합니다.','comment_form_info':'이메일 주소는 공개되지 않습니다. 필수 항목을 입력해 주세요.','comment_form_comment_label':'댓글','comment_form_md_info':'마크다운을 사용할 수 있습니다.','comment_form_name_label':'이름','comment_form_email_label':'이메일 주소','comment_form_website_label':'웹사이트 (선택)','comment_btn_submit':'댓글 등록','comment_btn_submitted':'등록 완료','comment_success_msg':'감사합니다. 댓글이 승인된 후 표시됩니다.','comment_error_msg':'댓글 등록 오류입니다. 필수 항목을 확인하고 다시 시도해 주세요.','loading_label':'불러오는 중…'}
-          with (r/'_data/ui-text.yml').open('a', encoding='utf-8') as f:
-              f.write('\n# Korean\nko: &DEFAULT_KO\n')
-              for k,v in ui.items(): f.write('  '+k+': '+(json.dumps(v,ensure_ascii=False) if v is not None else '')+'\n')
-              f.write('ko-KR:\n  <<: *DEFAULT_KO\n')
-          edit('_includes/head.html', [('<link rel="stylesheet" href="{{ base_path }}/assets/css/main.css">','<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">\n<link rel="stylesheet" href="{{ base_path }}/assets/css/main.css">')])
-          f=r/'_sass/_themes.scss'
-          s=f.read_text()
-          s=re.sub(r'(?m)^\$sans-serif\s*:.*?;', '$sans-serif: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;',s,count=1)
-          s=re.sub(r'(?m)^\$caption-font-family\s*:.*?;', '$caption-font-family: $sans-serif;',s,count=1)
-          write('_sass/_themes.scss',s)
-          edit('_sass/layout/_base.scss',[('line-height: 1.5;','line-height: 1.7;'),('line-height: 1.2;','line-height: 1.4;')])
-          with (r/'_sass/layout/_base.scss').open('a',encoding='utf-8') as f: f.write('\nhtml[lang="ko"] { body { word-break: keep-all; overflow-wrap: anywhere; } h1,h2,h3,h4,h5,h6 { letter-spacing: -0.025em; } }\n')
-          edit('_includes/author-profile.html',[('>Follow</button>','>프로필 링크</button>')])
-          edit('_includes/masthead.html',[('aria-label="Toggle color theme"','aria-label="화면 테마 전환"'),('title="toggle theme"','title="테마 전환"'),('class="greedy-nav__toggle" type="button"','class="greedy-nav__toggle" type="button" aria-label="메뉴 더 보기"')])
-          edit('_includes/footer.html',[('Site last updated','최근 업데이트:'),('href="/sitemap/"','href="{{ base_path }}/sitemap/"'),("date: '%Y-%m-%d'","date: '%Y년 %m월 %d일'"),(', a fork of <a',' (<a'),('>Minimal Mistakes</a>.','>Minimal Mistakes</a> 기반).')])
-          for p in ['_includes/archive-single.html','_includes/archive-single-talk.html','_includes/archive-single-cv.html','_includes/archive-single-talk-cv.html','_layouts/single.html','_layouts/talk.html']:
-              edit(p,[('%B %d, %Y','%Y년 %m월 %d일'),('Published in <i>','게재: <i>'),('>Read more<','>더 보기<'),('>Permalink<','>고유 링크<'),('>Date:</strong>','>날짜:</strong>'),(' at {{ post.venue }}',' · {{ post.venue }}'),(' at {{ page.venue }}',' · {{ page.venue }}')])
-          edit('_includes/components/citations.html',[('Recommended citation:','권장 인용 형식:'),('Download Paper','논문 다운로드'),('Download Slides','발표 자료 다운로드'),('Download BibTeX','BibTeX 다운로드')])
-          edit('_includes/read-time.html',[('{{ site.data.ui-text[site.locale].less_than | default: "less than" }} 1 {{ site.data.ui-text[site.locale].minute_read | default: "minute read" }}','1분 미만 읽기'),('{{ minutes }} {{ site.data.ui-text[site.locale].minute_read | default: "minute read" }}','{{ minutes }}분 읽기')])
-          ex=r/'_examples'; ex.mkdir()
-          for d in ['_publications','_talks','_teaching','_portfolio','_posts','_drafts','files']:
-              if (r/d).exists(): shutil.move(str(r/d),str(ex/d))
-              (r/d).mkdir(exist_ok=True); (r/d/'.gitkeep').touch()
-          (ex/'_pages').mkdir()
-          for f in ['about.md','cv.md','markdown.md','archive-layout-with-content.md','non-menu-page.md','terms.md','talkmap.html']:
-              if (r/'_pages'/f).exists(): shutil.move(str(r/'_pages'/f),str(ex/'_pages'/f))
-          shutil.copy2(r/'README.md',ex/'README-original.md')
-          write('_examples/README.md','# 원본 예시\n\n실제 개인 실적과 구분하기 위해 이 폴더는 웹사이트에서 제외됩니다. 필요한 형식은 복사해 실제 정보로 수정하세요.\n')
-          write('_pages/about.md','---\npermalink: /\ntitle: "소개"\nauthor_profile: true\nredirect_from:\n  - /about/\n  - /about.html\n---\n\n안녕하세요. 연구자 홈페이지입니다.\n\n이곳에 연구 관심 분야, 주요 경력, 학술 활동을 소개할 예정입니다.\n')
-          write('_pages/cv.md','---\nlayout: archive\ntitle: "이력서"\npermalink: /cv/\nauthor_profile: true\nredirect_from:\n  - /resume\n---\n\n{% include base_path %}\n\n## 학력\n\n등록 예정입니다.\n\n## 경력\n\n등록 예정입니다.\n\n## 전문 분야 및 기술\n\n등록 예정입니다.\n\n## 연구 실적\n<ul>{% for post in site.publications reversed %}{% include archive-single-cv.html %}{% endfor %}</ul>\n\n## 학술 발표\n<ul>{% for post in site.talks reversed %}{% include archive-single-talk-cv.html %}{% endfor %}</ul>\n\n## 강의\n<ul>{% for post in site.teaching reversed %}{% include archive-single-cv.html %}{% endfor %}</ul>\n\n## 학술 및 사회 활동\n\n등록 예정입니다.\n')
-          write('_pages/markdown.md','---\npermalink: /markdown/\ntitle: "홈페이지 사용 안내"\nauthor_profile: true\nredirect_from:\n  - /md/\n  - /markdown.html\n---\n\n이 홈페이지는 Academic Pages와 Jekyll을 기반으로 합니다.\n\n| 항목 | 수정 파일 또는 폴더 |\n|---|---|\n| 이름, 소속, 이메일, 링크 | _config.yml |\n| 상단 메뉴 | _data/navigation.yml |\n| 첫 화면 소개 | _pages/about.md |\n| 이력서 | _pages/cv.md |\n| 연구 실적 | _publications/ |\n| 발표 | _talks/ |\n| 강의 | _teaching/ |\n| 프로젝트 | _portfolio/ |\n| 글 | _posts/ |\n| 프로필 사진 | images/profile.png |\n| 첨부 파일 | files/ |\n\n원본 예시는 저장소의 _examples/ 폴더에 있습니다.\n')
-          write('_pages/talkmap.html','---\nlayout: archive\ntitle: "학술 발표 지도"\npermalink: /talkmap.html\nauthor_profile: true\n---\n\n학술 발표 장소 정보 등록 후 지도를 추가할 수 있습니다.\n')
-          for p,a,b,c in [('publications.html','Publications','연구 실적','publications'),('talks.html','Talks and presentations','학술 발표','talks'),('teaching.html','Teaching','강의','teaching'),('portfolio.html','Portfolio','프로젝트','portfolio'),('year-archive.html','Blog posts','블로그','posts')]:
-              edit('_pages/'+p,[(f'title: "{a}"',f'title: "{b}"')])
-              with (r/'_pages'/p).open('a',encoding='utf-8') as f: f.write('\n{% if site.'+c+'.size == 0 %}\n<p>등록 예정입니다.</p>\n{% endif %}\n')
-          edit('_pages/publications.html',[('You can also find my articles on <a href="{{site.author.googlescholar}}">my Google Scholar profile</a>.','<a href="{{site.author.googlescholar}}">Google Scholar 프로필</a>에서도 연구 실적을 확인할 수 있습니다.')])
-          edit('_pages/talks.html',[("See a map of all the places I've given a talk!",'학술 발표 장소 지도 보기'),('href="/talkmap.html"','href="{{ site.baseurl }}/talkmap.html"')])
-          edit('_pages/404.md',[('Page Not Found','페이지를 찾을 수 없습니다'),('Sorry, but the page you were trying to view does not exist.','요청하신 페이지가 존재하지 않습니다.')])
-          edit('_pages/sitemap.md',[('title: "Sitemap"','title: "사이트맵"'),('A list of all the posts and pages found on the site. For you robots out there, there is an [XML version]({{ base_path }}/sitemap.xml) available for digesting as well.','사이트의 페이지와 글을 모아 볼 수 있습니다. [XML 사이트맵]({{ base_path }}/sitemap.xml)도 제공합니다.'),('<h2>Pages</h2>','<h2>페이지</h2>'),('<h2>Posts</h2>','<h2>글</h2>')])
-          for p,a,b in [('category-archive.html','Posts by Category','분류별 글'),('tag-archive.html','Posts by Tags','태그별 글'),('collection-archive.html','Posts by Collection','자료 유형별 목록'),('page-archive.html','Page Archive','전체 페이지')]: edit('_pages/'+p,[(f'title: "{a}"',f'title: "{b}"')])
-          for p in ['_pages/sitemap.md','_pages/collection-archive.html']:
-              edit(p,[('{{ label }}</h2>','{% case label %}{% when "publications" %}연구 실적{% when "talks" %}학술 발표{% when "teaching" %}강의{% when "portfolio" %}프로젝트{% else %}{{ label }}{% endcase %}</h2>')])
-          shutil.copy2(r/'_data/authors.yml',ex/'authors.yml')
-          write('_data/authors.yml','# 추가 작성자 정보\n{}\n')
-          write('README.md','# kbjin000 연구 홈페이지\n\nAcademic Pages 기반 한국어 홈페이지입니다. 기본 글꼴은 Noto Sans KR입니다.\n\n홈페이지: https://kbjin000.github.io/academic/\n\n## 순차 수정\n\n1. _config.yml — 이름, 소속, 사진, 이메일\n2. _pages/about.md — 소개, 연구 분야\n3. _pages/cv.md — 이력서\n4. _publications/ — 연구 실적\n5. _talks/ — 학술 발표\n6. _teaching/, _portfolio/, _posts/ — 강의, 프로젝트, 글\n7. _data/navigation.yml — 메뉴\n\n원본 예시는 _examples/ 폴더에 보관되어 홈페이지에 배포되지 않습니다. 원본 라이선스는 LICENSE를 참고하세요.\n')
-          assert 'ko-KR' in (r/'_config.yml').read_text() and 'kbjin000/academic' in (r/'_config.yml').read_text() and 'Noto Sans KR' in (r/'_sass/_themes.scss').read_text()
-          print('Korean initialization ready for review.')
+          def yaml_value(x): return json.dumps(x,ensure_ascii=False)
+          cfg=read('_config.yml')
+          assert 'kbjin000 연구 홈페이지' in cfg and 'kbjin000/academic' in cfg
+          edit('_config.yml',[
+              ('title                    : "kbjin000 연구 홈페이지"','title                    : "URBANHIVE_LAB"'),
+              ('name                     : &name "kbjin000"','name                     : &name "URBANHIVE_LAB"'),
+              ('description              : &description "연구, 학술 활동 및 경력을 소개하는 개인 홈페이지"','description              : &description "URBANHIVE_LAB | 도시 공간, 데이터 및 연구 활동"'),
+              ('name             : "kbjin000"','name             :'),
+              ('bio              : "연구와 학술 활동을 소개합니다."','bio              :'),
+              ('location         :','location         : "Earth"'),
+              ('employer         :','employer         : "00 대학교"'),
+              ('github           : "kbjin000"','github           :'),
+              ("title: '저서'","title: 'Books'"),
+              ("title: '학술지 논문'","title: 'Journal Articles'"),
+              ("title: '학술대회 논문'","title: 'Conference Papers'")])
+          write('_data/navigation.yml','''# Main navigation
+          main:
+            - title: "Publications"
+              url: /publications/
+            - title: "Teaching"
+              url: /teaching/
+            - title: "Portfolio"
+              url: /portfolio/
+            - title: "Blog Posts"
+              url: /year-archive/
+          ''')
+          # The author labels are deliberately not links until real account URLs are supplied.
+          p='_includes/author-profile.html'; s=read(p)
+          s=s.replace('<h3 class="author__name">{{ author.name }}</h3>','{% if author.name %}<h3 class="author__name">{{ author.name }}</h3>{% endif %}')
+          s=s.replace('alt="{{ author.name }}"','alt="{{ author.name | default: site.title }}"')
+          s=s.replace('>프로필 링크</button>','>Profile</button>')
+          for key,icon,label in [('email','fas fa-fw fa-envelope icon-pad-right','Email'),('googlescholar','ai ai-google-scholar ai-fw icon-pad-right','Google Scholar'),('orcid','ai ai-orcid ai-fw icon-pad-right','ORCID')]:
+              pattern=r'(\{% if author\.'+re.escape(key)+r' %\})(.*?)(\{% endif %\})'
+              def add_placeholder(m):
+                  content=m.group(2)
+                  if key=='email': content=content.replace('{{ site.data.ui-text[site.locale].email_label | default: "Email" }}','Email')
+                  return m.group(1)+content+'{% else %}\n        <li><i class="'+icon+'" aria-hidden="true"></i>'+label+'</li>\n      '+m.group(3)
+              s,n=re.subn(pattern,add_placeholder,s,count=1,flags=re.S)
+              assert n==1, key
+          write(p,s)
+          # Restore the exact original Academic Pages typeface stacks and default line height.
+          p='_sass/_themes.scss'; s=read(p)
+          s=re.sub(r'(?m)^\$sans-serif\s*:.*?;', '$sans-serif                 : -apple-system, ".SFNSText-Regular", "San Francisco", "Roboto", "Segoe UI", "Helvetica Neue", "Lucida Grande", Arial, sans-serif;',s,count=1)
+          s=re.sub(r'(?m)^\$caption-font-family\s*:.*?;', '$caption-font-family        : $serif;',s,count=1)
+          assert 'Noto Sans KR' not in s
+          write(p,s)
+          p='_includes/head.html'; s=read(p)
+          write(p,'\n'.join(line for line in s.splitlines() if 'fonts.googleapis.com' not in line and 'fonts.gstatic.com' not in line)+'\n')
+          p='_sass/layout/_base.scss'; s=read(p)
+          s=s.replace('line-height: 1.7;','line-height: 1.5;',1).replace('line-height: 1.4;','line-height: 1.2;',1)
+          s=s.replace('html[lang="ko"] { body { word-break: keep-all; overflow-wrap: anywhere; } h1,h2,h3,h4,h5,h6 { letter-spacing: -0.025em; } }','')
+          write(p,s)
+          # Main page content: visibly labelled as editable, illustrative material.
+          write('_pages/about.md','''---
+          permalink: /
+          title: "URBANHIVE_LAB"
+          author_profile: true
+          redirect_from:
+            - /about/
+            - /about.html
+          ---
+
+          *아래의 소개와 콘텐츠는 홈페이지 구성을 위한 예시이며, 실제 연구실 정보 및 활동으로 추후 교체할 예정입니다.*
+
+          ## Research Overview
+
+          URBANHIVE_LAB은 도시라는 복합적인 공간을 사회, 환경, 기술의 관점에서 이해하고 더 살기 좋은 도시의 가능성을 탐구하는 연구실 홈페이지입니다. 도시 공간의 변화와 사람들의 일상, 교통과 주거, 공공 공간과 지역 공동체가 서로 어떤 관계를 맺는지 살펴보는 것을 연구 방향의 예시로 설정했습니다.
+
+          공간 데이터와 현장 관찰을 결합하고 다양한 분석 방법을 활용해 도시 문제를 설명하는 데 관심을 두며, 분석에서 얻은 시사점을 도시계획과 설계, 정책 및 지역의 실천적 논의로 연결합니다.
+
+          ## Research Interests
+
+          - **Urban Spatial Analysis** — 도시 형태, 토지 이용, 생활권 및 접근성 분석
+          - **Urban Data and GIS** — 공간정보, 데이터 시각화, 정량적 도시 연구
+          - **Housing and Community** — 주거환경, 지역사회 및 생활 인프라
+          - **Sustainable and Resilient Cities** — 보행 친화적 환경, 녹지, 기후 대응과 도시 회복력
+
+          ## Research Methods
+
+          연구 질문에 따라 공간 데이터 분석, 문헌 조사, 도시 사례 비교, 현장 관찰, 지도 및 네트워크 시각화 등 다양한 방법을 조합할 수 있습니다. 연구 과정에서 데이터의 출처와 분석 기준을 명확히 하고 결과를 재현 가능한 형태로 정리하는 것을 주요 원칙으로 삼습니다.
+
+          ## Lab Activities
+
+          연구 사례와 논문 목록은 [Publications]({{ site.baseurl }}/publications/)에서, 교육 및 실습 사례는 [Teaching]({{ site.baseurl }}/teaching/)에서 확인할 수 있습니다. 진행하는 활동과 공간 분석 사례는 [Portfolio]({{ site.baseurl }}/portfolio/)에, 연구에 관한 메모와 기록은 [Blog Posts]({{ site.baseurl }}/year-archive/)에 정리합니다.
+
+          ## Looking Ahead
+
+          향후 실제 연구 주제, 연구실 소식, 학술 활동, 참여 프로젝트 및 협업 정보를 이곳에 순차적으로 추가할 예정입니다.
+          ''')
+          for p,old,new in [('publications.html','연구 실적','Publications'),('teaching.html','강의','Teaching'),('portfolio.html','프로젝트','Portfolio'),('year-archive.html','블로그','Blog Posts')]:
+              edit('_pages/'+p,[(f'title: "{old}"',f'title: "{new}"')])
+          # Add one short explanation on each menu page, retaining Academic Pages archive logic.
+          intros={'publications.html':'연구 주제와 성과를 분류별로 정리하는 공간입니다. 아래 목록은 표시 형식을 확인하기 위한 예시 논문·저서이며, 실제 연구 실적은 추후 등록합니다.',
+                  'teaching.html':'도시 연구와 공간정보 분석에 관한 강의 및 워크숍 목록입니다. 아래 과목과 강의 내용은 홈페이지 구성을 위한 예시입니다.',
+                  'portfolio.html':'공간 데이터, 지도, 도시 분석 및 설계 연구 프로젝트를 소개합니다. 현재 프로젝트는 실제 수행 실적이 아닌 구성 예시입니다.',
+                  'year-archive.html':'도시 연구, 분석 방법, 데이터 활용에 관한 연구 노트입니다. 아래 글은 포스트 구성 예시이며 추후 실제 기록으로 교체합니다.'}
+          for p,intro in intros.items():
+              text=read('_pages/'+p)
+              start,front,body=text.split('---',2)
+              write('_pages/'+p,start+'---'+front+'---\n\n<p>'+intro+'</p>\n'+body)
+          # Every demonstration entry is explicitly marked as an example; existing data is never overwritten.
+          def entry(folder,filename,meta,body):
+              path=folder+'/'+filename
+              assert not (r/path).exists(),path
+              head='---\n'+'\n'.join(k+': '+yaml_value(v) for k,v in meta.items())+'\n---\n\n'
+              write(path,head+'*홈페이지 표시용 예시 콘텐츠입니다. 실제 실적이나 진행 중인 연구를 의미하지 않습니다.*\n\n'+body+'\n')
+          pubs=[
+            ('2026-01-15-urban-accessibility.md','도시 생활권과 대중교통 접근성의 공간적 이해','manuscripts','도시연구 학술지 (예시)','2026-01-15','주거지 주변의 공공시설과 교통망을 연결해 일상생활의 접근성과 공간적 차이를 살펴보는 연구 형식입니다.','연구 질문: 도시의 생활 편의시설과 대중교통망은 지역별 생활권에 어떤 차이를 만드는가?','공간정보를 이용해 시설 위치, 거리, 이동시간을 분석하고 생활권 지도를 만드는 과정을 예시로 제시합니다. 분석의 한계와 데이터 품질을 함께 기록합니다.'),
+            ('2025-11-20-public-space.md','공공 공간 이용과 지역 커뮤니티의 관계','manuscripts','도시공간연구 학술지 (예시)','2025-11-20','공원, 광장, 보행로와 같은 공공 공간의 환경적 조건과 지역 공동체 활동의 관계를 탐구하는 논문 유형입니다.','연구 질문: 공공 공간의 물리적 특성이 이용자의 경험과 지역 활동에 어떤 영향을 주는가?','현장 관찰, 공간 환경 조사 및 사례 비교를 활용해 향후 연구 설계에 필요한 주요 변수를 정리하는 방식입니다.'),
+            ('2025-09-10-urban-data.md','도시 데이터 시각화와 공간 패턴 분석','conferences','도시공간정보 학술대회 (예시)','2025-09-10','도시의 여러 공간지표를 지도와 그래프로 표현해 연구 질문을 전달하는 학술대회 발표 사례입니다.','연구 질문: 서로 다른 도시 지표를 어떻게 비교하고 시각적으로 전달할 수 있는가?','자료의 단위, 지도 범례 및 색상 선정 기준을 정의하고 결과를 재현 가능한 단계로 기록하는 발표 구성을 제시합니다.'),
+            ('2025-06-01-sustainable-cities.md','지속가능한 도시의 공간 분석 방법','books','도시연구 출판물 (예시)','2025-06-01','지속가능한 도시를 이해하기 위한 공간 분석 개념, 데이터 유형, 사례 연구를 소개하는 저서 구성의 예시입니다.','구성: 기초 개념, 도시 데이터, 분석 도구, 도시 사례와 실습.','토지 이용과 녹지, 교통과 주거환경 등 다양한 도시 주제를 연결해 공간 분석에 접근하는 서술의 예시입니다.')]
+          for f,t,c,v,d,ex,q,b in pubs: entry('_publications',f,{'title':'예시 | '+t,'collection':'publications','category':c,'permalink':'/publication/'+f[:-3],'excerpt':ex,'date':d,'venue':v},'## Research Summary\n\n'+q+'\n\n'+b)
+          teach=[
+            ('2026-spring-urban-gis.md','Urban GIS and Spatial Analysis','대학원 강의 (예시)','2026-03-01','공간 데이터의 기본 원리, 좌표체계, 지도 제작, 공간 분석을 단계적으로 학습하는 과목입니다.','강의 구성: 공간정보의 이해, 데이터 수집 및 정제, 공간 조인, 접근성 분석, 지도 작성, 최종 프로젝트.'),
+            ('2025-fall-urban-planning.md','Introduction to Urban Planning','학부 강의 (예시)','2025-09-01','도시 형성과 토지 이용, 주거와 교통, 도시계획의 주요 이슈를 사례를 통해 학습하는 과목입니다.','강의 구성: 도시의 역사, 도시계획 이론, 용도지역과 기반시설, 도시재생, 현장 사례 조사, 발표.'),
+            ('2025-summer-data-workshop.md','Urban Data Visualization Workshop','실습 워크숍 (예시)','2025-07-01','공간정보와 통계 데이터를 이용해 효과적으로 도시의 특성을 표현하는 단기 실습 프로그램입니다.','실습 구성: 공개 데이터 탐색, 데이터 정리, 주제도 작성, 시각화의 오류 점검, 분석 보고서 작성.')]
+          for f,t,typ,d,ex,b in teach: entry('_teaching',f,{'title':'예시 | '+t,'collection':'teaching','type':typ,'permalink':'/teaching/'+f[:-3],'venue':'00 대학교 (예시)','date':d,'excerpt':ex},'## Course Overview\n\n'+ex+'\n\n## Topics\n\n'+b)
+          projects=[
+            ('urban-accessibility-atlas.md','Urban Accessibility Atlas','생활권과 교통 접근성을 함께 표현하는 지도 기반 도시 분석 프로젝트 예시입니다.','시설의 위치, 버스와 지하철 연결망, 이동 거리 및 보행 환경의 정보를 통합해 지역 간 접근성 차이를 시각화합니다. 결과물의 예시는 접근성 지도, 지표 설명서, 분석 방법 기록입니다.'),
+            ('neighborhood-profile.md','Neighborhood Spatial Profile','지역별 주거환경, 상업시설, 녹지 및 공공시설의 분포를 정리하는 도시 프로파일 프로젝트 예시입니다.','대상 지역의 공간 구조를 파악하고 생활권 구성 요소를 지도와 요약 지표로 설명합니다. 도시 정책 및 지역 계획에 활용할 수 있는 자료 정리 방식을 제안합니다.'),
+            ('public-space-observation.md','Public Space Observation','공원과 거리 등 공공 공간을 관찰하고 장소의 이용 특성을 조사하는 프로젝트 예시입니다.','공간의 연결성, 접근성, 이용 행태를 관찰 항목으로 정리합니다. 현장 기록과 지도 및 사진을 바탕으로 공간의 특징을 분석하고 개선 방향을 토론하는 형식입니다.'),
+            ('green-network.md','Urban Green Network','도시 녹지 네트워크와 보행 접근성을 이해하는 연구 프로젝트 예시입니다.','녹지의 위치와 분포, 보행로의 연결 관계, 주변 토지 이용을 분석하는 형식입니다. 다양한 규모의 공간 자료를 비교하고 연결성을 지도에 표시하는 과정에 초점을 둡니다.')]
+          for f,t,ex,b in projects: entry('_portfolio',f,{'title':'예시 | '+t,'collection':'portfolio','excerpt':ex,'permalink':'/portfolio/'+f[:-3]},'## Project Overview\n\n'+ex+'\n\n## Approach\n\n'+b)
+          posts=[
+            ('2026-12-10-urban-research-questions.md','도시 연구의 질문을 만드는 방법','2026-12-10','도시 데이터를 분석하기 전에 연구 질문과 규모, 관찰 대상을 정리하는 방법에 관한 예시 연구 노트입니다.','좋은 연구 질문은 대상과 관찰 방향을 구체적으로 설정하는 데서 시작합니다. 예를 들어 생활시설의 위치가 주거지의 이동 경험과 어떤 관계가 있는지 질문할 수 있습니다. 이후 분석 단위와 자료의 범위, 결과를 해석하는 기준을 명확히 합니다.\n\n## 체크리스트\n- 설명하려는 현상과 대상 공간 정의\n- 사용 가능한 자료의 시점과 단위 확인\n- 분석 방법과 한계 기록'),
+            ('2026-11-18-spatial-data.md','공간 데이터 정리와 지도 시각화','2026-11-18','도시 공간정보를 준비하고 지도에 표현할 때 확인할 항목에 대한 예시입니다.','공간 데이터를 사용하기 전 좌표계, 위치 정보, 자료의 정확성을 확인해야 합니다. 서로 다른 출처의 자료를 함께 분석할 때는 시간적 기준과 공간 단위를 맞추는 것이 중요합니다.\n\n## 작업 순서\n데이터 탐색 → 데이터 정리 → 공간 분석 → 지도 제작 → 결과 검토.'),
+            ('2026-10-05-walkability.md','보행 친화적인 도시를 살펴보는 관점','2026-10-05','도시의 일상 이동과 보행환경을 이해하는 다양한 관점을 정리한 예시 글입니다.','보행 경험은 거리의 연결성뿐 아니라 목적지의 분포, 이동의 안전성, 환경적 쾌적성과 관련됩니다. 공간 분석과 현장 관찰을 함께 활용하면 지도에서만 확인하기 어려운 장소의 특징을 파악할 수 있습니다.\n\n## 주요 관찰 항목\n- 보행로의 연결성과 연속성\n- 교통 안전과 이동 편의\n- 공공시설과 녹지에 대한 접근성'),
+            ('2026-09-15-research-notes.md','연구 기록을 체계적으로 관리하기','2026-09-15','연구 과정과 자료 출처를 기록하는 방식을 소개하는 예시 노트입니다.','연구 노트에는 연구 질문, 데이터의 출처, 전처리 과정, 분석 결과 및 한계를 남기는 것이 좋습니다. 기록을 일정한 구조로 관리하면 이후 분석을 검토하고 수정하기 쉬워집니다.\n\n## 기록 형식\n연구 주제, 작업 내용, 관찰 결과, 해결하지 못한 질문, 다음 작업 순서.')]
+          for f,t,d,ex,b in posts: entry('_posts',f,{'title':'예시 | '+t,'date':d,'excerpt':ex,'tags':['Urban Research','Spatial Data']},b)
+          p='README.md'; s=read(p).replace('# kbjin000 연구 홈페이지','# URBANHIVE_LAB').replace('기본 글꼴은 Noto Sans KR입니다.','원본 Academic Pages 시스템 글꼴을 사용합니다.')
+          write(p,s+'\n현재 연구·강의·프로젝트·블로그 자료는 홈페이지 구성 예시입니다. 실제 실적은 추후 교체합니다.\n')
+          assert 'URBANHIVE_LAB' in read('_config.yml') and 'Noto Sans KR' not in read('_sass/_themes.scss')
+          print('URBANHIVE_LAB update ready for review.')
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -c korean-localization
+          git switch -c urbanhive-update
           git add -A
           git diff --cached --stat
-          git commit -m "한국어 Academic Pages 초기 설정"
-          git push origin HEAD:refs/heads/korean-localization
+          git commit -m "Update URBANHIVE_LAB homepage layout and sample content"
+          git push origin HEAD:refs/heads/urbanhive-update
