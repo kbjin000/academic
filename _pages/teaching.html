@@ -5,12 +5,13 @@ permalink: /teaching/
 author_profile: true
 ---
 
-<p>도시 연구와 공간정보 분석에 관한 강의 및 워크숍 목록입니다. 아래 과목과 강의 내용은 홈페이지 구성을 위한 예시입니다.</p>
+<p class="archive-intro">건축계획, 건축설계와 도시공간 연구 분야의 강의 교과목을 소개합니다. 현재 목록은 디자인 확인용 임시 자료입니다.</p>
 
 
 {% include base_path %}
 
-{% for post in site.teaching reversed %}
+{% assign courses = site.teaching | sort: "order" %}
+{% for post in courses %}
   {% include archive-single.html %}
 {% endfor %}
 
