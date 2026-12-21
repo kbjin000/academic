@@ -1,0 +1,10 @@
+<div class="archive-search" data-archive-search hidden>
+  <div class="archive-search__field">
+    <i class="fas fa-search" aria-hidden="true"></i>
+    <label class="sr-only" for="archive-query">목록 검색</label>
+    <input type="search" id="archive-query" placeholder="제목·내용 검색" autocomplete="off">
+    <button type="button" class="archive-search__clear" aria-label="검색 지우기" hidden><i class="fas fa-times" aria-hidden="true"></i></button>
+  </div>
+  <span class="archive-search__status" role="status" aria-live="polite"></span>
+</div>
+<script defer src="{{ base_path }}/assets/js/archive-search.js?v={{ site.time | date: '%s' }}"></script>
