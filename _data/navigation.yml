@@ -1,30 +1,10 @@
-# The following is the order of the links in the header of the website.
-#
-# Changing the order here will adjust the order and you can also add additional
-# links. Removing a link prevents it from showing in the header, but does not
-# prevent it from being included in the site.
-#
-# NOTE that only one of the CV options should be selected, the first is for the
-#      Markdown formatted page while the second is generated using JSON.
-
+# Main navigation
 main:
-  - title: "연구 실적"
+  - title: "Publications"
     url: /publications/
-
-  - title: "학술 발표"
-    url: /talks/    
-
-  - title: "강의"
-    url: /teaching/    
-    
-  - title: "프로젝트"
+  - title: "Teaching"
+    url: /teaching/
+  - title: "Portfolio"
     url: /portfolio/
-        
-  - title: "블로그"
+  - title: "Blog Posts"
     url: /year-archive/
-    
-  - title: "이력서"
-    url: /cv/
-    
-  - title: "사용 안내"
-    url: /markdown/
