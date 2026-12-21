@@ -1,17 +1,17 @@
 <!-- Render the citation if supplied -->
 {% if include.citation %}
-Recommended citation: {{ include.citation }}<br />
+권장 인용 형식: {{ include.citation }}<br />
 {% endif %}
 <!-- Create the variable so it exists in the event there is no citation -->
 {% assign block = "" %}
 {% if include.paperurl %}
-{% capture block %}{{ block }}<a href="{{ include.paperurl }}">Download Paper</a> | {% endcapture %}
+{% capture block %}{{ block }}<a href="{{ include.paperurl }}">논문 다운로드</a> | {% endcapture %}
 {% endif %}
 {% if include.slidesurl %}
-{% capture block %}{{ block }}<a href="{{ include.slidesurl }}">Download Slides</a> | {% endcapture %}
+{% capture block %}{{ block }}<a href="{{ include.slidesurl }}">발표 자료 다운로드</a> | {% endcapture %}
 {% endif %}
 {% if include.bibtexurl %}
-{% capture block %}{{ block }}<a href="{{ include.bibtexurl }}">Download BibTeX</a> | {% endcapture %}
+{% capture block %}{{ block }}<a href="{{ include.bibtexurl }}">BibTeX 다운로드</a> | {% endcapture %}
 {% endif %}
 <!-- If we have a block, display it after removing the pipe -->
 {% if block.size > 0 %}
