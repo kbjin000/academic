@@ -1,5 +1,5 @@
 ---
-title: "예시 | 도시 데이터 시각화와 공간 패턴 분석"
+title: "(예시) 도시 데이터 시각화와 공간 패턴 분석"
 collection: "publications"
 category: "conferences"
 permalink: "/publication/2025-09-10-urban-data"

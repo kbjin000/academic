@@ -1,5 +1,5 @@
 ---
-title: "예시 | Neighborhood Spatial Profile"
+title: "(예시) Neighborhood Spatial Profile"
 collection: "portfolio"
 excerpt: "지역별 주거환경, 상업시설, 녹지 및 공공시설의 분포를 정리하는 도시 프로파일 프로젝트 예시입니다."
 permalink: "/portfolio/neighborhood-profile"

@@ -1,5 +1,5 @@
 ---
-title: "예시 | Introduction to Urban Planning"
+title: "(예시) Introduction to Urban Planning"
 collection: "teaching"
 type: "학부 강의 (예시)"
 permalink: "/teaching/2025-fall-urban-planning"

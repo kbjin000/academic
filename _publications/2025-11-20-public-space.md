@@ -1,5 +1,5 @@
 ---
-title: "예시 | 공공 공간 이용과 지역 커뮤니티의 관계"
+title: "(예시) 공공 공간 이용과 지역 커뮤니티의 관계"
 collection: "publications"
 category: "manuscripts"
 permalink: "/publication/2025-11-20-public-space"

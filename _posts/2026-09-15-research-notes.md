@@ -1,5 +1,5 @@
 ---
-title: "예시 | 연구 기록을 체계적으로 관리하기"
+title: "(예시) 연구 기록을 체계적으로 관리하기"
 date: "2026-09-15"
 excerpt: "연구 과정과 자료 출처를 기록하는 방식을 소개하는 예시 노트입니다."
 tags: ["Urban Research", "Spatial Data"]

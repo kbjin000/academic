@@ -1,5 +1,5 @@
 ---
-title: "예시 | Urban Data Visualization Workshop"
+title: "(예시) Urban Data Visualization Workshop"
 collection: "teaching"
 type: "실습 워크숍 (예시)"
 permalink: "/teaching/2025-summer-data-workshop"

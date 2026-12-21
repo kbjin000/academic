@@ -1,5 +1,5 @@
 ---
-title: "예시 | 공간 데이터 정리와 지도 시각화"
+title: "(예시) 공간 데이터 정리와 지도 시각화"
 date: "2026-11-18"
 excerpt: "도시 공간정보를 준비하고 지도에 표현할 때 확인할 항목에 대한 예시입니다."
 tags: ["Urban Research", "Spatial Data"]

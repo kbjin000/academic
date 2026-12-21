@@ -1,5 +1,5 @@
 ---
-title: "예시 | Urban Accessibility Atlas"
+title: "(예시) Urban Accessibility Atlas"
 collection: "portfolio"
 excerpt: "생활권과 교통 접근성을 함께 표현하는 지도 기반 도시 분석 프로젝트 예시입니다."
 permalink: "/portfolio/urban-accessibility-atlas"

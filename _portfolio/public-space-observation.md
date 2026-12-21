@@ -1,5 +1,5 @@
 ---
-title: "예시 | Public Space Observation"
+title: "(예시) Public Space Observation"
 collection: "portfolio"
 excerpt: "공원과 거리 등 공공 공간을 관찰하고 장소의 이용 특성을 조사하는 프로젝트 예시입니다."
 permalink: "/portfolio/public-space-observation"

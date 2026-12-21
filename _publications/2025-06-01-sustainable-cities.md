@@ -1,5 +1,5 @@
 ---
-title: "예시 | 지속가능한 도시의 공간 분석 방법"
+title: "(예시) 지속가능한 도시의 공간 분석 방법"
 collection: "publications"
 category: "books"
 permalink: "/publication/2025-06-01-sustainable-cities"

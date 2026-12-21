@@ -1,5 +1,5 @@
 ---
-title: "예시 | Urban Green Network"
+title: "(예시) Urban Green Network"
 collection: "portfolio"
 excerpt: "도시 녹지 네트워크와 보행 접근성을 이해하는 연구 프로젝트 예시입니다."
 permalink: "/portfolio/green-network"

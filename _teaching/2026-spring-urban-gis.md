@@ -1,5 +1,5 @@
 ---
-title: "예시 | Urban GIS and Spatial Analysis"
+title: "(예시) Urban GIS and Spatial Analysis"
 collection: "teaching"
 type: "대학원 강의 (예시)"
 permalink: "/teaching/2026-spring-urban-gis"

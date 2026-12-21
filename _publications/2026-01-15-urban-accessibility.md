@@ -1,5 +1,5 @@
 ---
-title: "예시 | 도시 생활권과 대중교통 접근성의 공간적 이해"
+title: "(예시) 도시 생활권과 대중교통 접근성의 공간적 이해"
 collection: "publications"
 category: "manuscripts"
 permalink: "/publication/2026-01-15-urban-accessibility"
