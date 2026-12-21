@@ -38,6 +38,19 @@
 ;
 
 /* URBANHIVE_LAB: consistent link palette and an editorial archive hierarchy. */
+#main {
+  --record-title-size: 1.07rem;
+  --record-title-weight: 650;
+  --record-title-leading: 1.45;
+  --record-body-size: 0.9rem;
+  --record-body-leading: 1.72;
+  --record-meta-size: 0.79rem;
+  --record-meta-leading: 1.5;
+  --record-subtitle-size: 0.88rem;
+  --record-list-size: 0.84rem;
+  --record-list-leading: 1.65;
+}
+
 body a:not(.btn),
 body a:not(.btn):link,
 body a:not(.btn):visited,
@@ -103,9 +116,9 @@ body a:not(.btn):focus {
 }
 #main .archive__item-title {
   font-family: inherit;
-  font-size: 1.07rem;
-  font-weight: 650;
-  line-height: 1.45;
+  font-size: var(--record-title-size);
+  font-weight: var(--record-title-weight);
+  line-height: var(--record-title-leading);
   margin: 0 0 0.32rem;
   padding: 0;
   overflow-wrap: anywhere;
@@ -116,15 +129,15 @@ body a:not(.btn):focus {
 }
 #main .record-meta {
   margin: 0 0 0.56rem;
-  font-size: 0.79rem;
-  line-height: 1.5;
+  font-size: var(--record-meta-size);
+  line-height: var(--record-meta-leading);
   font-weight: 400;
   color: var(--global-text-color);
   opacity: 0.78;
 }
 #main .archive__item-excerpt {
-  font-size: 0.9rem;
-  line-height: 1.72;
+  font-size: var(--record-body-size);
+  line-height: var(--record-body-leading);
   margin: 0;
   word-break: keep-all;
   overflow-wrap: break-word;
@@ -137,13 +150,13 @@ body a:not(.btn):focus {
 }
 #main .record-goals {
   margin: 0.7rem 0 0;
-  font-size: 0.84rem;
-  line-height: 1.65;
+  font-size: var(--record-list-size);
+  line-height: var(--record-list-leading);
 }
 #main .record-goals h4 {
   font-family: inherit;
-  font-size: 0.88rem;
-  font-weight: 650;
+  font-size: var(--record-subtitle-size);
+  font-weight: var(--record-title-weight);
   margin: 0 0 0.22rem;
 }
 #main .record-goals ul {
@@ -245,8 +258,142 @@ body a:not(.btn):focus {
   #main .archive .list__item {
     padding: 0.95rem 0;
   }
-  #main .archive__item-title {
-    font-size: 1.03rem;
-  }
+  #main { --record-title-size: 1.03rem; }
   .publication-group-list { padding-left: 0; }
+}
+
+/* The four academic collections share the archive typography in their detail pages. */
+#main .record-detail .page__title {
+  font-family: inherit;
+  font-size: var(--record-title-size);
+  font-weight: var(--record-title-weight);
+  line-height: var(--record-title-leading);
+  letter-spacing: normal;
+  margin: 0 0 0.56rem;
+  padding: 0 0 0.5rem;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#main .record-detail .page__content {
+  font-family: inherit;
+  font-size: var(--record-body-size);
+  font-weight: 400;
+  line-height: var(--record-body-leading);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+#main .record-detail .page__content p,
+#main .record-detail .page__content dl,
+#main .record-detail .page__content blockquote {
+  font-size: var(--record-body-size);
+  line-height: var(--record-body-leading);
+}
+#main .record-detail .page__content p {
+  margin: 0 0 0.68rem;
+}
+#main .record-detail .page__content > p:first-child > em:only-child {
+  font-size: var(--record-meta-size);
+  line-height: var(--record-meta-leading);
+  font-style: normal;
+  opacity: 0.78;
+}
+#main .record-detail .page__content h2,
+#main .record-detail .page__content h3,
+#main .record-detail .page__content h4,
+#main .record-detail .page__content h5,
+#main .record-detail .page__content h6 {
+  font-family: inherit;
+  font-size: var(--record-subtitle-size);
+  font-weight: var(--record-title-weight);
+  line-height: var(--record-title-leading);
+  margin: 1.05rem 0 0.38rem;
+  padding: 0 0 0.3rem;
+  border: 0;
+  border-bottom: 1px solid var(--global-border-color);
+  background: transparent;
+  box-shadow: none;
+}
+#main .record-detail .page__content ul,
+#main .record-detail .page__content ol {
+  margin: 0 0 0.68rem;
+  padding-left: 1.15rem;
+}
+#main .record-detail .page__content li {
+  font-size: var(--record-list-size);
+  line-height: var(--record-list-leading);
+  margin: 0.08rem 0;
+}
+#main .record-detail .page__content table,
+#main .record-detail .page__content figcaption,
+#main .record-detail .page__content small,
+#main .record-detail .page__meta,
+#main .record-detail .pagination {
+  font-size: var(--record-meta-size);
+  line-height: var(--record-meta-leading);
+}
+#main .record-detail .page__meta {
+  margin: 0.85rem 0 0;
+}
+#main .record-detail .page__meta h4 {
+  font-size: var(--record-subtitle-size);
+  margin: 0 0 0.25rem;
+}
+#main .record-detail .page__meta:empty {
+  display: none;
+}
+
+/* Compact, one-color share controls with readable names for assistive technology. */
+#main .share-icons {
+  margin: 1.15rem 0 0;
+  padding: 0.7rem 0 0;
+  border-top: 1px solid var(--global-border-color);
+}
+.share-icons__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.32rem;
+}
+#main .share-icons .share-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: 2.05rem;
+  height: 2.05rem;
+  margin: 0;
+  padding: 0;
+  color: var(--global-masthead-link-color);
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 1.02rem;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+#main .share-icons a.share-icon,
+#main .share-icons a.share-icon:hover,
+#main .share-icons a.share-icon:visited {
+  text-decoration: none;
+}
+#main .share-icons .share-icon:hover {
+  background: var(--global-border-color);
+}
+#main .share-icons .share-icon:focus-visible {
+  outline: 2px solid var(--global-masthead-link-color);
+  outline-offset: 2px;
+}
+#main .share-icons .share-icon i {
+  color: inherit;
+  display: inline-block;
+}
+.share-icons__status {
+  font-size: var(--record-meta-size);
+  line-height: 1.5;
+}
+.share-icons__status:not(:empty) {
+  margin-top: 0.35rem;
 }

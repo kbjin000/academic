@@ -1,18 +1,18 @@
 {% include base_path %}
-{% assign share_url = base_path | append: page.url | url_encode %}
+{% assign share_address = base_path | append: page.url %}
+{% assign share_url = share_address | url_encode %}
+{% assign share_title = page.title | strip_html | url_encode | replace: '+', '%20' %}
+{% assign share_text = page.title | strip_html | append: ' ' | append: share_address | url_encode %}
 
-<section class="page__share">
-  {% if site.data.ui-text[site.locale].share_on_label %}
-    <h4 class="page__share-title">{{ site.data.ui-text[site.locale].share_on_label | default: "Share on" }}</h4>
-  {% endif %}
-
-  <a href="https://bsky.app/intent/compose?text={{ share_url }}" class="btn btn--bluesky" title="{{ site.data.ui-text[site.locale].share_on_label | default: 'Share on' }} Bluesky"><i class="fab fa-bluesky" aria-hidden="true"></i><span> Bluesky</span></a>
-
-  <a href="https://www.facebook.com/sharer/sharer.php?u={{ share_url }}" class="btn btn--facebook" title="{{ site.data.ui-text[site.locale].share_on_label | default: 'Share on' }} Facebook"><i class="fab fa-facebook" aria-hidden="true"></i><span> Facebook</span></a>
-
-  <a href="https://www.linkedin.com/shareArticle?mini=true&url={{ share_url }}" class="btn btn--linkedin" title="{{ site.data.ui-text[site.locale].share_on_label | default: 'Share on' }} LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i><span> LinkedIn</span></a>
-
-  <a href="https://www.addtoany.com/add_to/mastodon?linkurl={{ share_url }}" class="btn btn--mastodon" title="{{ site.data.ui-text[site.locale].share_on_label | default: 'Share on' }} Mastodon"><i class="fab fa-mastodon" aria-hidden="true"></i><span> Mastodon</span></a>
-
-  <a href="https://x.com/intent/post?text={{ share_url }}" class="btn btn--x" title="{{ site.data.ui-text[site.locale].share_on_label | default: 'Share on' }} X"><i class="fab fa-x-twitter" aria-hidden="true"></i><span> X (formerly Twitter)</span></a>
+<section class="page__share share-icons" aria-label="공유하기">
+  <div class="share-icons__row">
+    <a class="share-icon" href="https://www.facebook.com/sharer/sharer.php?u={{ share_url }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook에 공유" title="Facebook에 공유"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+    <a class="share-icon" href="https://x.com/intent/post?text={{ share_text }}" target="_blank" rel="noopener noreferrer" aria-label="X에 공유" title="X에 공유"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
+    <button class="share-icon" type="button" data-copy-share-url="{{ share_address | escape }}" data-share-network="Instagram" aria-label="Instagram 공유용 링크 복사" title="Instagram 공유용 링크 복사"><i class="fab fa-instagram" aria-hidden="true"></i></button>
+    <button class="share-icon" type="button" data-copy-share-url="{{ share_address | escape }}" data-share-network="YouTube" aria-label="YouTube 공유용 링크 복사" title="YouTube 공유용 링크 복사"><i class="fab fa-youtube" aria-hidden="true"></i></button>
+    <a class="share-icon" href="https://www.threads.net/intent/post?text={{ share_text }}" target="_blank" rel="noopener noreferrer" aria-label="Threads에 공유" title="Threads에 공유"><i class="fab fa-threads" aria-hidden="true"></i></a>
+    <a class="share-icon" href="mailto:?subject={{ share_title }}&amp;body={{ share_url }}" aria-label="이메일로 공유" title="이메일로 공유"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+  </div>
+  <div class="share-icons__status" role="status" aria-live="polite"></div>
 </section>
+<script src="{{ base_path }}/assets/js/share-icons.js?v={{ site.time | date: '%s' }}" defer></script>
