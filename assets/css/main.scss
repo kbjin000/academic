@@ -59,7 +59,7 @@ body a:not(.btn):active,
 body a:not(.btn):focus {
   color: var(--global-masthead-link-color) !important;
 }
-#main a:not(.btn):not(.header-link):not(.anchorjs-link) {
+#main a:not(.btn):not(.header-link):not(.anchorjs-link):not(.share-icon) {
   text-decoration: underline;
   text-underline-offset: 0.17em;
   text-decoration-thickness: 1px;
