@@ -10,7 +10,7 @@
 {% assign heading_level = 'h2' %}
 {% if post.collection == 'publications' or post.collection == 'posts' %}{% assign heading_level = 'h3' %}{% endif %}
 
-<div class="{{ include.type | default: 'list' }}__item record-{{ post.collection | default: 'posts' }}">
+<div class="{{ include.type | default: 'list' }}__item record-{{ post.collection | default: 'posts' }}"{% unless include.type == "grid" %} id="entry-{{ post.url | slugify }}"{% endunless %}>
   <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
     {% if include.type == "grid" and teaser %}
       <div class="archive__item-teaser">
