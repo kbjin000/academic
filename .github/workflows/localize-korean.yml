@@ -1,38 +1,444 @@
-name: Polish URBANHIVE_LAB sample titles
+name: Refine URBANHIVE_LAB design
 on:
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
-  polish:
+  refine:
     if: github.repository == 'kbjin000/academic' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
-      - name: Correct Markdown title rendering
+      - name: Apply validated site changes
         shell: bash
         run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          count=0
-          for folder in ('_publications','_teaching','_portfolio','_posts'):
-              for p in Path(folder).glob('*.md'):
-                  s=p.read_text(encoding='utf-8')
-                  old='title: "예시 | '
-                  if old in s:
-                      p.write_text(s.replace(old,'title: "(예시) ',1),encoding='utf-8')
-                      count+=1
-          assert count==15, f'Expected 15 sample entries, found {count}'
-          p=Path('_includes/seo.html')
-          s=p.read_text(encoding='utf-8')
-          old='{% if page.title %}'
-          assert old in s
-          p.write_text(s.replace(old,'{% if page.title and page.title != site.title %}',1),encoding='utf-8')
-          print('Fixed sample title formatting and redundant browser title.')
-          PY
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add _publications _teaching _portfolio _posts _includes/seo.html
-          git diff --cached --stat
-          git commit -m "Fix sample entry title rendering and homepage browser title"
-          git push origin HEAD:refs/heads/master
+          cat > "$RUNNER_TEMP/site.patch" <<'PATCH'
+          diff --git a/_config.yml b/_config.yml
+          index 1493dae..cb0c4d0 100644
+          --- a/_config.yml
+          +++ b/_config.yml
+          @@ -23,10 +23,10 @@ repository               : "kbjin000/academic"
+           #               Additional customization can be done by editing /_includes/author-profile.html
+           author:
+             # Biographic information
+          -  avatar           : "profile.png"
+          +  avatar           : "urbanhive-avatar.webp"
+             name             :
+             pronouns         : # example: "she/her"  
+          -  bio              :
+          +  bio              : "도시공간·공간데이터 연구\n지속가능한 도시를 탐구합니다."
+             location         : "Earth"
+             employer         : "00 대학교"
+             uri              : # URL
+          @@ -58,7 +58,7 @@ author:
+             # Social media
+             artstation       : # Username
+             bluesky          : # Replace this with you Bluesky username
+          -  facebook         : # Username
+          +  facebook         : # Full Facebook profile URL
+             flickr           : # Username
+             foursquare       : # Username
+             goodreads        : # Username
+          @@ -74,12 +74,13 @@ author:
+             steam            : # Username
+             telegram         : # URL
+             tumblr           : # Username
+          -  twitter          : # Username for X / Twitter
+          +  twitter          : # Full X profile URL
+          +  threads          : # Full Threads profile URL
+             vine             : # Username
+             weibo            : # Username
+             wikipedia        : # Username
+             xing             : # Username
+          -  youtube          : # Username
+          +  youtube          : # Full YouTube channel URL
+             zhihu            : # Username
+           
+           # Publication Category - The following the list of publication categories and their headings
+          diff --git a/_includes/author-profile.html b/_includes/author-profile.html
+          index 85fe940..caf6b6e 100644
+          --- a/_includes/author-profile.html
+          +++ b/_includes/author-profile.html
+          @@ -62,6 +62,33 @@
+                 {% else %}
+                   <li><i class="ai ai-orcid ai-fw icon-pad-right" aria-hidden="true"></i>ORCID</li>
+                 {% endif %}
+          +
+          +      <!-- Social profiles: enter the full profile URLs in _config.yml when ready. -->
+          +      {% assign profile_socials = "youtube,twitter,threads,facebook" | split: "," %}
+          +      {% for social in profile_socials %}
+          +        {% assign social_url = author[social] %}
+          +        {% case social %}
+          +          {% when "youtube" %}
+          +            {% assign social_label = "YouTube" %}
+          +            {% assign social_icon = "fa-youtube" %}
+          +          {% when "twitter" %}
+          +            {% assign social_label = "X" %}
+          +            {% assign social_icon = "fa-x-twitter" %}
+          +          {% when "threads" %}
+          +            {% assign social_label = "Threads" %}
+          +            {% assign social_icon = "fa-threads" %}
+          +          {% when "facebook" %}
+          +            {% assign social_label = "Facebook" %}
+          +            {% assign social_icon = "fa-facebook-f" %}
+          +        {% endcase %}
+          +        <li>
+          +          {% if social_url and social_url != "" %}
+          +            <a href="{{ social_url }}"><i class="fab fa-fw {{ social_icon }} icon-pad-right" aria-hidden="true"></i>{{ social_label }}</a>
+          +          {% else %}
+          +            <span><i class="fab fa-fw {{ social_icon }} icon-pad-right" aria-hidden="true"></i>{{ social_label }}</span>
+          +          {% endif %}
+          +        </li>
+          +      {% endfor %}
+                 {% if author.pubmed %}
+                   <li><a href="{{ author.pubmed }}"><i class="ai ai-pubmed ai-fw icon-pad-right"></i>PubMed</a></li>
+                 {% endif %}                        
+          @@ -108,9 +135,6 @@
+                 {% if author.bluesky %}
+                   <li><a href="https://bsky.app/profile/{{ author.bluesky }}"><i class="fab fa-fw fa-bluesky icon-pad-right" aria-hidden="true"></i>Bluesky</a></li>
+                 {% endif %}
+          -      {% if author.facebook %}
+          -        <li><a href="https://www.facebook.com/{{ author.facebook }}"><i class="fab fa-fw fa-facebook-f icon-pad-right" aria-hidden="true"></i>Facebook</a></li>
+          -      {% endif %}
+                 {% if author.flickr %}
+                   <li><a href="https://www.flickr.com/{{ author.flickr }}"><i class="fab fa-fw fa-flickr icon-pad-right" aria-hidden="true"></i>Flickr</a></li>
+                 {% endif %}      
+          @@ -156,9 +180,6 @@
+                 {% if author.tumblr %}
+                   <li><a href="https://{{ author.tumblr }}.tumblr.com"><i class="fab fa-fw fa-tumblr icon-pad-right" aria-hidden="true"></i>Tumblr</a></li>
+                 {% endif %}      
+          -      {% if author.twitter %}
+          -        <li><a href="https://twitter.com/{{ author.twitter }}"><i class="fab fa-fw fa-x-twitter icon-pad-right" aria-hidden="true"></i>X (formerly Twitter)</a></li>
+          -      {% endif %}
+                 {% if author.vine %}
+                   <li><a href="https://vine.co/u/{{ author.vine }}"><i class="fab fa-fw fa-vine icon-pad-right" aria-hidden="true"></i>Vine</a></li>
+                 {% endif %}        
+          @@ -171,9 +192,6 @@
+                 {% if author.xing %}
+                   <li><a href="https://www.xing.com/profile/{{ author.xing }}"><i class="fab fa-fw fa-xing icon-pad-right" aria-hidden="true"></i>XING</a></li>
+                 {% endif %}
+          -      {% if author.youtube %}
+          -        <li><a href="https://www.youtube.com/@{{ author.youtube }}"><i class="fab fa-fw fa-youtube icon-pad-right" aria-hidden="true"></i>YouTube</a></li>
+          -      {% endif %}
+                 {% if author.zhihu %}
+                 <li><a href="https://www.zhihu.com/people/{{ author.zhihu }}"><i class="fab fa-fw fa-zhihu icon-pad-right" aria-hidden="true"></i>Zhihu</a></li>
+                 {% endif %}      
+          diff --git a/_includes/footer.html b/_includes/footer.html
+          index 20b6263..db071b2 100644
+          --- a/_includes/footer.html
+          +++ b/_includes/footer.html
+          @@ -1,25 +1,4 @@
+          -{% include base_path %}
+          -
+          -{% if site.author.github or site.author.bitbucket or site.atom_feed.hide != true %}
+          -<div class="page__footer-follow">
+          -  <ul class="social-icons">
+          -    {% if site.data.ui-text[site.locale].follow_label %}
+          -      <li><strong>{{ site.data.ui-text[site.locale].follow_label }}</strong></li>
+          -    {% endif %}
+          -    {% if site.author.github %}
+          -      <li><a href="https://github.com/{{ site.author.github }}"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
+          -    {% endif %}
+          -    {% if site.author.bitbucket %}
+          -      <li><a href="https://bitbucket.org/{{ site.author.bitbucket }}"><i class="fab fa-bitbucket" aria-hidden="true"></i> Bitbucket</a></li>
+          -    {% endif %}
+          -    {% if site.atom_feed.hide != true %}
+          -    <li><a href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}"><i class="fa fa-fw fa-rss-square" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].feed_label | default: "Feed" }}</a></li>
+          -    {% endif %}
+          -  </ul>
+          -</div>
+          -{% endif %}
+          -
+           <div class="page__footer-copyright">
+          -  &copy; {{ site.time | date: '%Y' }} {{ site.name | default: site.title }}, {{ site.data.ui-text[site.locale].powered_by | default: "Powered by" }} <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://github.com/academicpages/academicpages.github.io">AcademicPages</a> (<a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel="nofollow">Minimal Mistakes</a> 기반).<br />
+          -  최근 업데이트: {{ "now" | date: '%Y년 %m월 %d일' }}, <a href="{{ base_path }}/sitemap/" style="text-transform: uppercase;">{{ site.data.ui-text[site.locale].site_map | default: "Sitemap" }}</a>
+          +  &copy; {{ site.time | date: '%Y' }} {{ site.name | default: site.title }}<br />
+          +  최근 업데이트: {{ site.time | date: '%Y년 %m월 %d일' }}
+           </div>
+          diff --git a/_pages/about.md b/_pages/about.md
+          index 34ffa5e..f58b7a0 100644
+          --- a/_pages/about.md
+          +++ b/_pages/about.md
+          @@ -7,29 +7,57 @@ redirect_from:
+             - /about.html
+           ---
+           
+          -*아래의 소개와 콘텐츠는 홈페이지 구성을 위한 예시이며, 실제 연구실 정보 및 활동으로 추후 교체할 예정입니다.*
+          +*이 페이지는 연구실 홈페이지의 구성을 위한 소개 예시입니다. 실제 연구 주제와 활동은 추후 업데이트합니다.*
+           
+           ## Research Overview
+           
+          -URBANHIVE_LAB은 도시라는 복합적인 공간을 사회, 환경, 기술의 관점에서 이해하고 더 살기 좋은 도시의 가능성을 탐구하는 연구실 홈페이지입니다. 도시 공간의 변화와 사람들의 일상, 교통과 주거, 공공 공간과 지역 공동체가 서로 어떤 관계를 맺는지 살펴보는 것을 연구 방향의 예시로 설정했습니다.
+          +URBANHIVE_LAB은 도시의 공간적 구조와 그 안에서 살아가는 사람들의 일상을 연결하여 이해하는 연구실을 지향합니다. 도시를 건축물과 도로의 집합이 아닌 사회적 관계, 경제 활동, 자연환경 및 기술이 중첩되는 복합적 시스템으로 바라봅니다. 빠르게 변화하는 도시 환경 속에서 사람들의 이동, 주거, 생활 인프라와 지역 공동체가 어떻게 서로 영향을 주고받는지 살펴보고, 보다 지속가능하고 포용적인 도시 환경을 조성하기 위한 연구의 방향을 모색합니다.
+           
+          -공간 데이터와 현장 관찰을 결합하고 다양한 분석 방법을 활용해 도시 문제를 설명하는 데 관심을 두며, 분석에서 얻은 시사점을 도시계획과 설계, 정책 및 지역의 실천적 논의로 연결합니다.
+          +도시 공간에서 발견되는 현상을 설명하기 위해 지도와 공간정보, 통계 자료, 현장 관찰 및 지역의 맥락을 종합적으로 검토합니다. 정량 분석이 보여주는 공간적 패턴과 실제 생활에서 경험하는 도시의 차이를 함께 살펴본다는 점을 중요하게 생각합니다. 이를 통해 도시계획과 설계, 공공정책, 지역사회가 공유할 수 있는 실질적인 근거를 마련하는 것을 목표로 합니다.
+           
+           ## Research Interests
+           
+          -- **Urban Spatial Analysis** — 도시 형태, 토지 이용, 생활권 및 접근성 분석
+          -- **Urban Data and GIS** — 공간정보, 데이터 시각화, 정량적 도시 연구
+          -- **Housing and Community** — 주거환경, 지역사회 및 생활 인프라
+          -- **Sustainable and Resilient Cities** — 보행 친화적 환경, 녹지, 기후 대응과 도시 회복력
+          +### Urban Spatial Analysis · 도시공간 분석
+          +
+          +도시의 토지 이용, 가로망, 건축물과 생활권의 구조를 분석하고, 공간의 형태가 시민의 활동 및 지역의 기능에 어떻게 영향을 미치는지 탐구합니다. 특히 주거지에서 일자리, 대중교통, 의료 및 교육시설에 이르는 접근성의 차이를 살펴봄으로써 지역별 생활환경과 공간적 형평성을 이해합니다.
+          +
+          +### Urban Data and GIS · 도시데이터와 공간정보
+          +
+          +GIS, 공공데이터, 공간통계와 시각화 기술을 활용하여 도시 문제를 분석하는 방법에 관심을 둡니다. 서로 다른 출처의 공간정보를 결합하고, 분석 단위와 지표의 의미, 데이터의 한계를 고려하여 도시의 변화와 지역 간 차이를 설명하는 연구 방법을 모색합니다.
+          +
+          +### Housing and Community · 주거환경과 지역사회
+          +
+          +주거환경의 질과 생활 인프라, 지역의 특성 및 공동체의 관계를 살펴봅니다. 인구구조 변화, 지역의 쇠퇴와 재생, 주거 접근성, 공공 공간의 역할 등 시민의 일상과 밀접한 문제를 연구 주제로 고려합니다.
+          +
+          +### Sustainable and Resilient Cities · 지속가능한 도시와 회복력
+          +
+          +보행 및 대중교통 중심의 도시, 녹지와 열린 공간, 기후변화에 대한 대응 및 안전한 생활환경에 주목합니다. 환경적 지속가능성과 사회적 포용성을 함께 고려하여 장기적으로 변화에 적응할 수 있는 도시의 조건을 탐구합니다.
+           
+           ## Research Methods
+           
+          -연구 질문에 따라 공간 데이터 분석, 문헌 조사, 도시 사례 비교, 현장 관찰, 지도 및 네트워크 시각화 등 다양한 방법을 조합할 수 있습니다. 연구 과정에서 데이터의 출처와 분석 기준을 명확히 하고 결과를 재현 가능한 형태로 정리하는 것을 주요 원칙으로 삼습니다.
+          +도시 연구는 질문의 성격에 맞는 방법을 선택하는 것에서 출발합니다. 공간정보를 활용해 도시의 전체적인 구조를 파악하고, 사례 조사와 현장 관찰을 통해 통계 자료만으로 설명하기 어려운 지역의 특성을 이해할 수 있습니다. 분석 과정에서는 자료의 출처, 수집 시점, 공간 단위 및 지표의 정의를 명확히 기록하여 결과를 해석하고 재현할 수 있도록 합니다.
+          +
+          +- **Spatial Analysis:** 공간 분포, 접근성, 네트워크와 생활권 분석
+          +- **Data Visualization:** 지도, 도표 및 공간적 패턴의 시각화
+          +- **Comparative Research:** 지역 간 비교와 국내외 도시 사례 검토
+          +- **Field Observation:** 지역의 실제 환경과 이용 행태에 관한 관찰
+          +- **Evidence-based Planning:** 분석 결과를 계획·정책의 개선 방향과 연결
+          +
+          +분석 결과를 단순히 수치로 제시하는 데 그치지 않고, 해당 현상이 어떤 공간적·사회적 조건에서 발생했는지 해석하는 과정도 중요합니다. 연구 방법의 적합성과 데이터의 한계를 함께 설명하고, 결과를 누구나 이해할 수 있는 지도와 글, 시각 자료로 전달하는 것을 지향합니다.
+          +
+          +## Research Questions
+          +
+          +- 일상생활에 필요한 시설과 서비스에 대한 접근성은 지역마다 어떻게 다른가?
+          +- 도시의 가로 구조와 대중교통 연결성은 보행 및 이동의 편의성과 어떤 관계를 갖는가?
+          +- 인구 및 산업 구조의 변화는 도시 공간과 주거환경에 어떻게 나타나는가?
+          +- 공공 공간과 녹지, 생활 인프라는 지역의 지속가능성과 삶의 질에 어떻게 기여할 수 있는가?
+          +
+          +이러한 질문들은 향후 연구의 방향을 구체화하기 위한 예시이며, 실제 연구 프로젝트와 자료에 맞춰 세부적으로 발전시킬 예정입니다.
+           
+           ## Lab Activities
+           
+          -연구 사례와 논문 목록은 [Publications]({{ site.baseurl }}/publications/)에서, 교육 및 실습 사례는 [Teaching]({{ site.baseurl }}/teaching/)에서 확인할 수 있습니다. 진행하는 활동과 공간 분석 사례는 [Portfolio]({{ site.baseurl }}/portfolio/)에, 연구에 관한 메모와 기록은 [Blog Posts]({{ site.baseurl }}/year-archive/)에 정리합니다.
+          +연구 결과와 학술 성과는 [Publications]({{ site.baseurl }}/publications/)에 유형별로 정리하고, 강의 자료와 공간분석 실습에 관한 내용은 [Teaching]({{ site.baseurl }}/teaching/)에 공유합니다. 지도, 도시 사례 및 분석 프로젝트는 [Portfolio]({{ site.baseurl }}/portfolio/)에서 확인할 수 있으며, 연구 과정에서 발견한 아이디어와 도구 활용법, 도시 관련 기록은 [Blog Posts]({{ site.baseurl }}/year-archive/)에 축적합니다.
+           
+           ## Looking Ahead
+           
+          -향후 실제 연구 주제, 연구실 소식, 학술 활동, 참여 프로젝트 및 협업 정보를 이곳에 순차적으로 추가할 예정입니다.
+          +URBANHIVE_LAB의 홈페이지는 연구와 교육, 프로젝트 기록을 지속적으로 축적하는 열린 아카이브를 목표로 합니다. 앞으로 실제 연구 논문과 저서, 도시 공간 분석 사례, 학술 행사와 교육 활동을 차례로 추가하고, 도시를 이해하는 다양한 관점과 연구 방법을 공유하는 공간으로 발전시킬 예정입니다.
+          diff --git a/_pages/publications.html b/_pages/publications.html
+          index 16b305b..cd429f6 100644
+          --- a/_pages/publications.html
+          +++ b/_pages/publications.html
+          @@ -7,37 +7,50 @@ author_profile: true
+           
+           <p>연구 주제와 성과를 분류별로 정리하는 공간입니다. 아래 목록은 표시 형식을 확인하기 위한 예시 논문·저서이며, 실제 연구 실적은 추후 등록합니다.</p>
+           
+          -
+           {% if site.author.googlescholar %}
+             <div class="wordwrap"><a href="{{site.author.googlescholar}}">Google Scholar 프로필</a>에서도 연구 실적을 확인할 수 있습니다.</div>
+           {% endif %}
+           
+           {% include base_path %}
+           
+          -<!-- New style rendering if publication categories are defined -->
+           {% if site.publication_category %}
+          -  {% for category in site.publication_category  %}
+          -    {% assign title_shown = false %}
+          -    {% for post in site.publications reversed %}
+          -      {% if post.category != category[0] %}
+          -        {% continue %}
+          -      {% endif %}
+          -      {% unless title_shown %}
+          -        <h2>{{ category[1].title }}</h2><hr />
+          -        {% assign title_shown = true %}
+          -      {% endunless %}
+          -      {% include archive-single.html %}
+          -    {% endfor %}
+          +  <div class="publication-controls" role="group" aria-label="전체 목록 표시 설정">
+          +    <button type="button" data-publications-open="true">모두 열기</button>
+          +    <button type="button" data-publications-open="false">모두 접기</button>
+          +  </div>
+          +  {% for category in site.publication_category %}
+          +    {% assign group = site.publications | where: "category", category[0] | sort: "date" | reverse %}
+          +    <details class="publication-group" open>
+          +      <summary>
+          +        <span class="publication-group-title">{{ category[1].title }} <span class="publication-count">({{ group.size }})</span></span>
+          +        <span class="publication-toggle-open">접기 <span aria-hidden="true">−</span></span>
+          +        <span class="publication-toggle-closed">열기 <span aria-hidden="true">+</span></span>
+          +      </summary>
+          +      <div class="publication-group-list">
+          +        {% for post in group %}
+          +          {% include archive-single.html %}
+          +        {% else %}
+          +          <p>등록 예정입니다.</p>
+          +        {% endfor %}
+          +      </div>
+          +    </details>
+             {% endfor %}
+          +  <script>
+          +    (function () {
+          +      var groups = document.querySelectorAll(".publication-group");
+          +      document.querySelectorAll("[data-publications-open]").forEach(function (button) {
+          +        button.addEventListener("click", function () {
+          +          groups.forEach(function (group) {
+          +            group.open = button.getAttribute("data-publications-open") === "true";
+          +          });
+          +        });
+          +      });
+          +    })();
+          +  </script>
+           {% else %}
+             {% for post in site.publications reversed %}
+               {% include archive-single.html %}
+          +  {% else %}
+          +    <p>등록 예정입니다.</p>
+             {% endfor %}
+           {% endif %}
+          -
+          -
+          -
+          -
+          -{% if site.publications.size == 0 %}
+          -<p>등록 예정입니다.</p>
+          -{% endif %}
+          diff --git a/assets/css/main.scss b/assets/css/main.scss
+          index 2f8d942..9637930 100644
+          --- a/assets/css/main.scss
+          +++ b/assets/css/main.scss
+          @@ -35,4 +35,125 @@
+               "layout/page",
+               "layout/archive",
+               "layout/sidebar"
+          -;
+          \ No newline at end of file
+          +;
+          +
+          +/* URBANHIVE_LAB: neutral text links, plain section titles and profile spacing. */
+          +#main a:not(.btn):not(.header-link):not(.anchorjs-link) {
+          +  color: inherit;
+          +  text-decoration: underline;
+          +  text-underline-offset: 0.15em;
+          +  text-decoration-thickness: 1px;
+          +
+          +  &:hover, &:visited, &:focus {
+          +    color: inherit;
+          +    text-decoration: underline;
+          +  }
+          +}
+          +
+          +.sidebar .author__bio {
+          +  white-space: pre-line;
+          +  line-height: 1.5;
+          +  overflow-wrap: break-word;
+          +}
+          +
+          +.author__urls li > span {
+          +  display: block;
+          +  margin-bottom: 5px;
+          +  padding: 2px 5px 2px 0;
+          +  font-size: $type-size-5;
+          +}
+          +
+          +#main .archive .page__title,
+          +#main .page .page__title,
+          +#main .page__content h2,
+          +#main .archive__item-title {
+          +  border: 0;
+          +  border-radius: 0;
+          +  box-shadow: none;
+          +  background: transparent;
+          +}
+          +
+          +#main .archive .page__title,
+          +#main .page .page__title,
+          +#main .page__content h2 {
+          +  padding-bottom: 0.5em;
+          +  border-bottom: 1px solid var(--global-border-color);
+          +}
+          +
+          +#main .archive .list__item {
+          +  padding: 0.1em 0 0.75em;
+          +  border-bottom: 1px solid var(--global-border-color);
+          +}
+          +
+          +.publication-controls {
+          +  display: flex;
+          +  justify-content: flex-end;
+          +  flex-wrap: wrap;
+          +  gap: 0.35rem;
+          +  margin: 1.4em 0 0.25em;
+          +}
+          +
+          +.publication-controls button {
+          +  font: inherit;
+          +  font-size: 0.75em;
+          +  padding: 0.28em 0.6em;
+          +  background: transparent;
+          +  color: inherit;
+          +  border: 1px solid var(--global-border-color);
+          +  border-radius: 3px;
+          +  cursor: pointer;
+          +}
+          +
+          +.publication-controls button:hover {
+          +  text-decoration: underline;
+          +}
+          +
+          +.publication-group {
+          +  margin: 0 0 0.7em;
+          +}
+          +
+          +.publication-group summary {
+          +  display: flex;
+          +  align-items: center;
+          +  justify-content: space-between;
+          +  gap: 0.7em;
+          +  padding: 0.65em 0 0.5em;
+          +  border-bottom: 1px solid var(--global-border-color);
+          +  cursor: pointer;
+          +  list-style: none;
+          +}
+          +
+          +.publication-group summary::-webkit-details-marker {
+          +  display: none;
+          +}
+          +
+          +.publication-group-title {
+          +  font-size: 1.28em;
+          +  font-weight: bold;
+          +}
+          +
+          +.publication-count {
+          +  font-size: 0.74em;
+          +  font-weight: normal;
+          +}
+          +
+          +.publication-toggle-open,
+          +.publication-toggle-closed {
+          +  flex-shrink: 0;
+          +  font-size: 0.76em;
+          +  text-decoration: underline;
+          +  text-underline-offset: 0.15em;
+          +}
+          +
+          +.publication-group:not([open]) .publication-toggle-open,
+          +.publication-group[open] .publication-toggle-closed {
+          +  display: none;
+          +}
+          +
+          +.publication-group-list {
+          +  padding-left: 0.4em;
+          +}
+          +
+          +#main .publication-group-list > .list__item:last-child {
+          +  border-bottom: 0;
+          +}
+          PATCH
+          git apply --check "$RUNNER_TEMP/site.patch"
+          git apply "$RUNNER_TEMP/site.patch"
+          git switch -c urbanhive-profile-design
+          git add _config.yml _includes/author-profile.html _includes/footer.html _pages/about.md _pages/publications.html assets/css/main.scss
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Refine URBANHIVE_LAB profile, publications and layout"
+          git push origin HEAD:refs/heads/urbanhive-profile-design
