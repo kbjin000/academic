@@ -9,10 +9,10 @@
 # Basic Site Settings
 locale                   : "ko-KR"
 site_theme               : "default" # The available themes options are "default", "air", "sunrise", "mint", "dirt" and "contrast"
-title                    : "kbjin000 연구 홈페이지"
+title                    : "URBANHIVE_LAB"
 title_separator          : "-"
-name                     : &name "kbjin000"
-description              : &description "연구, 학술 활동 및 경력을 소개하는 개인 홈페이지"   # Update this with a general description of your site, this is the default if not overridden by a page
+name                     : &name "URBANHIVE_LAB"
+description              : &description "URBANHIVE_LAB | 도시 공간, 데이터 및 연구 활동"   # Update this with a general description of your site, this is the default if not overridden by a page
 url                      : https://kbjin000.github.io # The base hostname & protocol for your site e.g. "https://[your GitHub username].github.io",
                                                            # or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl                  : "/academic" # the subpath of your site, e.g. "/blog"
@@ -24,11 +24,11 @@ repository               : "kbjin000/academic"
 author:
   # Biographic information
   avatar           : "profile.png"
-  name             : "kbjin000"
+  name             :
   pronouns         : # example: "she/her"  
-  bio              : "연구와 학술 활동을 소개합니다."
-  location         :
-  employer         :
+  bio              :
+  location         : "Earth"
+  employer         : "00 대학교"
   uri              : # URL
   email            : 
 
@@ -51,7 +51,7 @@ author:
   bitbucket        : # Username - Update with your username on the site
   codepen          : # Username
   dribbble         : # Username
-  github           : "kbjin000"
+  github           :
   kaggle           : # Username  
   stackoverflow    : # User number or user number and name (i.e., use "1" or "1/jeff-atwood")    
 
@@ -85,11 +85,11 @@ author:
 # Publication Category - The following the list of publication categories and their headings
 publication_category:
   books:
-    title: '저서'
+    title: 'Books'
   manuscripts:
-    title: '학술지 논문'    
+    title: 'Journal Articles'    
   conferences:
-    title: '학술대회 논문'
+    title: 'Conference Papers'
 
 # Site Settings
 teaser                   :  # filename of teaser fallback teaser image placed in /images/ for social media previews

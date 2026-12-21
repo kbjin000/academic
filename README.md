@@ -1,6 +1,6 @@
-# kbjin000 연구 홈페이지
+# URBANHIVE_LAB
 
-Academic Pages 기반 한국어 홈페이지입니다. 기본 글꼴은 Noto Sans KR입니다.
+Academic Pages 기반 한국어 홈페이지입니다. 원본 Academic Pages 시스템 글꼴을 사용합니다.
 
 홈페이지: https://kbjin000.github.io/academic/
 
@@ -15,3 +15,5 @@ Academic Pages 기반 한국어 홈페이지입니다. 기본 글꼴은 Noto San
 7. _data/navigation.yml — 메뉴
 
 원본 예시는 _examples/ 폴더에 보관되어 홈페이지에 배포되지 않습니다. 원본 라이선스는 LICENSE를 참고하세요.
+
+현재 연구·강의·프로젝트·블로그 자료는 홈페이지 구성 예시입니다. 실제 실적은 추후 교체합니다.
