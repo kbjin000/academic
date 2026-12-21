@@ -1,6 +1,6 @@
 ---
 permalink: /
-title: "도시를 이해하고, 더 나은 일상을 탐구합니다"
+title: false
 author_profile: true
 redirect_from:
   - /about/
