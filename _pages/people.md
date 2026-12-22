@@ -8,6 +8,11 @@ author_profile: true
 <p class="archive-intro">도시공간과 지역사회의 변화를 공간데이터와 현장 관찰을 통해 탐구하는 구성원을 소개합니다.</p>
 
 <div class="people-directory">
+  <!-- EDIT GUIDE:
+    Edit one people-card article per person: name, role, bio, tags and details.
+    Photo classes portrait--01 through portrait--06 map left-to-right, top-to-bottom
+    to the 3x2 cells in images/people/people-portraits.webp (384 x 256 px).
+  -->
   <p class="people-note"><strong>예시 프로필 안내</strong> 이 페이지의 인물명과 소개는 홈페이지 구성을 위한 가상 예시이며 실제 연구실 구성원 정보가 아닙니다. 프로필 사진 역시 AI로 생성한 예시 이미지입니다.</p>
 
   <section class="people-section" aria-labelledby="people-graduate-title">
@@ -29,8 +34,8 @@ author_profile: true
           <li>보행 접근성</li><li>생활SOC</li><li>공간 형평성</li>
         </ul>
         <dl class="people-card__details">
-          <div><dt>관심 주제</dt><dd>생활권 분석 · 보행 네트워크 · 공공서비스</dd></div>
-          <div><dt>연구 방법</dt><dd>GIS 네트워크 분석 · 공간통계</dd></div>
+          <div><dt>관심 주제</dt><dd>생활권·보행망·공공서비스</dd></div>
+          <div><dt>연구 방법</dt><dd>GIS 네트워크·공간통계</dd></div>
         </dl>
       </article>
 
@@ -47,8 +52,8 @@ author_profile: true
           <li>도시데이터</li><li>토지이용 변화</li><li>공간통계</li>
         </ul>
         <dl class="people-card__details">
-          <div><dt>관심 주제</dt><dd>도시 기능 분포 · 시공간 변화 · 지역 특성</dd></div>
-          <div><dt>연구 방법</dt><dd>Python · QGIS · 데이터 시각화</dd></div>
+          <div><dt>관심 주제</dt><dd>도시기능·토지이용·시공간 변화</dd></div>
+          <div><dt>연구 방법</dt><dd>Python·QGIS·데이터 시각화</dd></div>
         </dl>
       </article>
 
@@ -65,8 +70,8 @@ author_profile: true
           <li>주거환경</li><li>생활SOC</li><li>지역 격차</li>
         </ul>
         <dl class="people-card__details">
-          <div><dt>관심 주제</dt><dd>주거 안정성 · 근린환경 · 지역사회</dd></div>
-          <div><dt>연구 방법</dt><dd>공간분석 · 현장조사 · 정책자료 검토</dd></div>
+          <div><dt>관심 주제</dt><dd>주거안정·근린환경·지역사회</dd></div>
+          <div><dt>연구 방법</dt><dd>공간분석·현장조사·정책검토</dd></div>
         </dl>
       </article>
     </div>
@@ -91,8 +96,8 @@ author_profile: true
           <li>보행환경</li><li>공공공간</li><li>도시설계</li>
         </ul>
         <dl class="people-card__details">
-          <div><dt>관심 주제</dt><dd>가로환경 · 공공공간 이용 · 보행 경험</dd></div>
-          <div><dt>참여 활동</dt><dd>현장 관찰 · 기초 GIS 분석</dd></div>
+          <div><dt>관심 주제</dt><dd>가로환경·공공공간·보행 경험</dd></div>
+          <div><dt>참여 활동</dt><dd>현장관찰·기초 GIS 분석</dd></div>
         </dl>
       </article>
 
@@ -109,8 +114,8 @@ author_profile: true
           <li>도시녹지</li><li>열환경</li><li>환경데이터</li>
         </ul>
         <dl class="people-card__details">
-          <div><dt>관심 주제</dt><dd>녹색 인프라 · 도시 열섬 · 기후 적응</dd></div>
-          <div><dt>참여 활동</dt><dd>자료 정리 · 지도 시각화</dd></div>
+          <div><dt>관심 주제</dt><dd>도시녹지·열환경·기후적응</dd></div>
+          <div><dt>참여 활동</dt><dd>자료정리·지도 시각화</dd></div>
         </dl>
       </article>
 
@@ -127,8 +132,8 @@ author_profile: true
           <li>GIS</li><li>공간정보</li><li>지도 시각화</li>
         </ul>
         <dl class="people-card__details">
-          <div><dt>관심 주제</dt><dd>지역 비교 · 공간정보 활용 · 데이터 표현</dd></div>
-          <div><dt>참여 활동</dt><dd>QGIS · 데이터 전처리 · 지도 제작</dd></div>
+          <div><dt>관심 주제</dt><dd>지역비교·공간정보·데이터 표현</dd></div>
+          <div><dt>참여 활동</dt><dd>QGIS·데이터 전처리·지도 제작</dd></div>
         </dl>
       </article>
     </div>

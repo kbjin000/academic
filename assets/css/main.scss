@@ -848,28 +848,33 @@ body {
   font-size: 0.69rem;
   line-height: 1.45;
 }
+/* Keep profile metadata compact and on one line in the three-column layout. */
 .people-card__details {
   margin: 0.6rem 0 0;
   padding-top: 0.5rem;
   border-top: 1px solid var(--global-border-color);
-  font-size: 0.72rem;
-  line-height: 1.55;
+  font-size: 0.62rem;
+  line-height: 1.45;
 }
 .people-card__details > div {
   display: grid;
-  grid-template-columns: 3.8em minmax(0, 1fr);
-  gap: 0.35rem;
+  grid-template-columns: 5em minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.25rem;
   margin: 0.18rem 0;
 }
 .people-card__details dt {
   color: var(--global-text-color-light);
   font-weight: 600;
+  white-space: nowrap;
 }
 .people-card__details dd {
   min-width: 0;
   margin: 0;
-  word-break: keep-all;
-  overflow-wrap: break-word;
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+  letter-spacing: -0.025em;
 }
 .people-footnote {
   margin: 1.1rem 0 0;
