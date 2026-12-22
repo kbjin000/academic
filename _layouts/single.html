@@ -99,16 +99,32 @@ layout: default
   </article>
 
   {% comment %}<!-- only show related on a post page when not disabled -->{% endcomment %}
-  {% if page.id and page.related and site.related_posts.size > 0 %}
-    <div class="page__related">
-      {% if site.data.ui-text[site.locale].related_label %}
-        <h4 class="page__related-title">{{ site.data.ui-text[site.locale].related_label | default: "You May Also Enjoy" }}</h4>
-      {% endif %}
-      <div class="grid__wrapper">
-        {% for post in site.related_posts limit:4 %}
-          {% include archive-single.html type="grid" %}
+  {% if page.collection == 'posts' and page.id and page.related and site.related_posts.size > 0 %}
+    <section class="page__related blog-related" aria-labelledby="blog-related-title">
+      <h2 class="blog-related__heading" id="blog-related-title">관련 글</h2>
+      <div class="blog-related__grid">
+        {% for post in site.related_posts limit:2 %}
+          {% assign related_cover_image = post.image | default: '/images/blog/blog-covers.svg' %}
+          {% assign related_cover_mode = 'single' %}
+          {% assign related_cover_position = 'center' %}
+          {% unless post.image %}
+            {% assign related_cover_mode = 'sprite' %}
+            {% assign related_cover_index = forloop.index0 | modulo: 6 %}
+            {% case related_cover_index %}
+              {% when 0 %}{% assign related_cover_position = '0% 0%' %}
+              {% when 1 %}{% assign related_cover_position = '50% 0%' %}
+              {% when 2 %}{% assign related_cover_position = '100% 0%' %}
+              {% when 3 %}{% assign related_cover_position = '0% 100%' %}
+              {% when 4 %}{% assign related_cover_position = '50% 100%' %}
+              {% when 5 %}{% assign related_cover_position = '100% 100%' %}
+            {% endcase %}
+          {% endunless %}
+          <a class="blog-related__card" href="{{ post.url | relative_url }}">
+            <span class="blog-related__image{% if related_cover_mode == 'sprite' %} blog-related__image--sprite{% endif %}" style="background-image: url('{{ related_cover_image | relative_url }}');{% if related_cover_mode == 'sprite' %} background-position: {{ related_cover_position }};{% endif %}" aria-hidden="true"></span>
+            <span class="blog-related__title">{{ post.title | escape }}</span>
+          </a>
         {% endfor %}
       </div>
-    </div>
+    </section>
   {% endif %}
 </div>
