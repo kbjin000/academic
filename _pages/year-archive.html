@@ -25,14 +25,18 @@ redirect_from:
       {% assign cover_position = 'center' %}
       {% unless post.image %}
         {% assign cover_mode = 'sprite' %}
-        {% assign cover_index = forloop.index0 | modulo: 6 %}
+        {% assign cover_index = forloop.index0 | modulo: 10 %}
         {% case cover_index %}
           {% when 0 %}{% assign cover_position = '0% 0%' %}
-          {% when 1 %}{% assign cover_position = '50% 0%' %}
-          {% when 2 %}{% assign cover_position = '100% 0%' %}
-          {% when 3 %}{% assign cover_position = '0% 100%' %}
-          {% when 4 %}{% assign cover_position = '50% 100%' %}
-          {% when 5 %}{% assign cover_position = '100% 100%' %}
+          {% when 1 %}{% assign cover_position = '25% 0%' %}
+          {% when 2 %}{% assign cover_position = '50% 0%' %}
+          {% when 3 %}{% assign cover_position = '75% 0%' %}
+          {% when 4 %}{% assign cover_position = '100% 0%' %}
+          {% when 5 %}{% assign cover_position = '0% 100%' %}
+          {% when 6 %}{% assign cover_position = '25% 100%' %}
+          {% when 7 %}{% assign cover_position = '50% 100%' %}
+          {% when 8 %}{% assign cover_position = '75% 100%' %}
+          {% when 9 %}{% assign cover_position = '100% 100%' %}
         {% endcase %}
       {% endunless %}
       <article class="blog-card" data-blog-card data-search-text="{{ post.title | append: ' ' | append: post.topic | append: ' ' | append: post.excerpt | strip_html | escape }}">

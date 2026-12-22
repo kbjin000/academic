@@ -909,7 +909,7 @@ body {
 .blog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.35rem; }
 .blog-card { display: flex; flex-direction: column; min-width: 0; padding: 0 0 1rem; border-bottom: 1px solid var(--global-border-color); }
 .blog-card__cover { display: block; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 3px; background-color: var(--global-footer-bg-color); background-size: cover; background-position: center; background-repeat: no-repeat; text-decoration: none; }
-.blog-card__cover--sprite, .blog-related__image--sprite { background-size: 300% 200%; }
+.blog-card__cover--sprite, .blog-related__image--sprite { background-size: 500% 200%; }
 .blog-card__cover:focus-visible, .blog-related__card:focus-visible { outline: 2px solid var(--global-masthead-link-color); outline-offset: 3px; }
 .blog-card__body { display: flex; flex: 1 1 auto; flex-direction: column; align-items: flex-start; padding-top: 0.78rem; }
 .blog-card__meta { margin: 0 0 0.35rem; color: var(--global-text-color-light); font-size: 0.72rem; line-height: 1.45; }

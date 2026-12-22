@@ -109,14 +109,18 @@ layout: default
           {% assign related_cover_position = 'center' %}
           {% unless post.image %}
             {% assign related_cover_mode = 'sprite' %}
-            {% assign related_cover_index = forloop.index0 | modulo: 6 %}
+            {% assign related_cover_index = forloop.index0 | modulo: 10 %}
             {% case related_cover_index %}
               {% when 0 %}{% assign related_cover_position = '0% 0%' %}
-              {% when 1 %}{% assign related_cover_position = '50% 0%' %}
-              {% when 2 %}{% assign related_cover_position = '100% 0%' %}
-              {% when 3 %}{% assign related_cover_position = '0% 100%' %}
-              {% when 4 %}{% assign related_cover_position = '50% 100%' %}
-              {% when 5 %}{% assign related_cover_position = '100% 100%' %}
+              {% when 1 %}{% assign related_cover_position = '25% 0%' %}
+              {% when 2 %}{% assign related_cover_position = '50% 0%' %}
+              {% when 3 %}{% assign related_cover_position = '75% 0%' %}
+              {% when 4 %}{% assign related_cover_position = '100% 0%' %}
+              {% when 5 %}{% assign related_cover_position = '0% 100%' %}
+              {% when 6 %}{% assign related_cover_position = '25% 100%' %}
+              {% when 7 %}{% assign related_cover_position = '50% 100%' %}
+              {% when 8 %}{% assign related_cover_position = '75% 100%' %}
+              {% when 9 %}{% assign related_cover_position = '100% 100%' %}
             {% endcase %}
           {% endunless %}
           <a class="blog-related__card" href="{{ post.url | relative_url }}">
