@@ -10,8 +10,10 @@ author_profile: true
 <div class="people-directory">
   <!-- EDIT GUIDE:
     Edit one people-card article per person: name, role, bio, tags and details.
-    Photo classes portrait--01 through portrait--06 map left-to-right, top-to-bottom
-    to the 3x2 cells in images/people/people-portraits.webp (384 x 256 px).
+    Each portrait has its own image in images/people/:
+    portrait--01 = grad-01.webp, portrait--02 = grad-02.webp, portrait--03 = grad-03.webp,
+    portrait--04 = undergrad-01.webp, portrait--05 = undergrad-02.webp,
+    portrait--06 = undergrad-03.webp.
   -->
   <p class="people-note"><strong>예시 프로필 안내</strong> 이 페이지의 인물명과 소개는 홈페이지 구성을 위한 가상 예시이며 실제 연구실 구성원 정보가 아닙니다. 프로필 사진 역시 AI로 생성한 예시 이미지입니다.</p>
 
