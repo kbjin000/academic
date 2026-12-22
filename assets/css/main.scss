@@ -1069,6 +1069,15 @@ body {
 .skip-link:focus {
   color: #ffffff !important; transform: translateY(0);
 }
+/* Outrank the site's global link-color rule so the skip link stays legible. */
+body a.skip-link,
+body a.skip-link:link,
+body a.skip-link:visited,
+body a.skip-link:hover,
+body a.skip-link:active,
+body a.skip-link:focus {
+  color: #ffffff !important;
+}
 #main { scroll-margin-top: 1rem; }
 #main :is(h2, h3, h4)[id] { scroll-margin-top: 1.25rem; }
 
