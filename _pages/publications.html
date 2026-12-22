@@ -17,8 +17,10 @@ author_profile: true
       {% when "conference" %}{% assign publication_kind_label = "학술발표" %}
     {% endcase %}
     <article class="publication-entry" data-publication-entry>
-      <div class="publication-entry__venue">{{ post.venue_label | default: post.year | escape }}</div>
-      <span class="publication-entry__type">{{ publication_kind_label }}</span>
+      <div class="publication-entry__meta">
+        <div class="publication-entry__venue">{{ post.venue_label | default: post.year | escape }}</div>
+        <span class="publication-entry__type">{{ publication_kind_label }}</span>
+      </div>
       <div class="publication-entry__body">
         <h2 class="publication-entry__title">{{ post.title | escape }}</h2>
         {% if post.authors %}<p class="publication-entry__authors">{{ post.authors | escape }}</p>{% endif %}

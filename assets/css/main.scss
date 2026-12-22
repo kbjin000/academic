@@ -1317,11 +1317,12 @@ body a.skip-link:focus {
 }
 /* Unified publication list with numeric client-side pagination. */
 .publication-list { margin: 1.25rem 0 0; }
-.publication-entry { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 1.05rem; padding: 1rem 0 1.05rem; border-bottom: 1px solid var(--global-border-color); }
+.publication-entry { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: start; gap: 1.05rem; padding: 1rem 0 1.05rem; border-bottom: 1px solid var(--global-border-color); }
 .publication-entry:first-child { padding-top: .4rem; }
 .publication-entry[hidden] { display: none !important; }
+.publication-entry__meta { display: flex; flex-direction: column; align-items: flex-start; gap: .32rem; min-width: 0; }
 .publication-entry__venue { padding-top: .12rem; color: #98564f; font-size: .83rem; line-height: 1.5; font-weight: 500; }
-.publication-entry__body { min-width: 0; }
+.publication-entry__body { min-width: 0; width: 100%; }
 #main .publication-entry__title { margin: 0 0 .12rem; padding: 0; border: 0; color: var(--global-text-color); font-size: .96rem; font-weight: 750; line-height: 1.45; word-break: keep-all; }
 .publication-entry__authors { margin: 0; color: var(--global-text-color); font-size: .88rem; line-height: 1.5; }
 .publication-entry__citation { margin: .05rem 0 0; color: var(--global-text-color); font-size: .88rem; line-height: 1.5; }
@@ -1340,6 +1341,7 @@ body a.skip-link:focus {
 .publication-pagination__status { margin-left: .45rem; color: var(--global-text-color-light); font-size: .76rem; font-variant-numeric: tabular-nums; }
 @media (max-width: 560px) {
   .publication-entry { grid-template-columns: 82px minmax(0, 1fr); gap: .75rem; padding: .9rem 0; }
+  .publication-entry__meta { gap: .28rem; }
   .publication-entry__venue { font-size: .76rem; }
   #main .publication-entry__title { font-size: .9rem; }
   .publication-entry__authors, .publication-entry__citation { font-size: .82rem; }
@@ -1349,7 +1351,7 @@ body a.skip-link:focus {
 /* Publication type labels and expandable BibTeX source panel. */
 .publication-entry__type {
   display: inline-flex; align-items: center; width: fit-content;
-  margin: .32rem 0 0; padding: .12rem .38rem;
+  margin: 0; padding: .12rem .42rem;
   border: 1px solid var(--global-border-color); border-radius: 3px;
   color: var(--global-text-color-light); font-size: .68rem;
   font-weight: 600; line-height: 1.4;
