@@ -73,7 +73,7 @@ redirect_from:
     </ul>
   </section>
 
-  {% assign recent_publications = site.publications | where_exp: "item", "item.demo != true" | sort: "date" | reverse | limit: 3 %}
+  {% assign recent_publications = site.publications | where_exp: "item", "item.demo != true" | sort: "order" | limit: 3 %}
   <section class="home-section home-achievements" aria-labelledby="home-achievements-title">
     <div class="home-section__heading">
       <div>
@@ -86,7 +86,7 @@ redirect_from:
       <div class="home-publication-grid">
         {% for item in recent_publications %}
           <article class="home-publication-card">
-            <p class="home-publication-card__meta">{{ item.date | date: "%Y" }}{% if item.category %} · {{ item.category | replace: "manuscripts", "Journal Article" | replace: "books", "Book" | replace: "conferences", "Conference" }}{% endif %}</p>
+            <p class="home-publication-card__meta">{{ item.year }}{% if item.category %} · {{ item.category | replace: "manuscripts", "Journal Article" | replace: "books", "Book" | replace: "conferences", "Conference" }}{% endif %}</p>
             <h3><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h3>
             {% if item.venue %}<p class="home-publication-card__venue">{{ item.venue | escape }}</p>{% endif %}
           </article>

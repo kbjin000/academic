@@ -5,35 +5,38 @@ permalink: /publications/
 author_profile: true
 ---
 
-<p class="archive-intro">저서, 학술지 논문 및 학술대회 발표를 분야별로 정리합니다. 현재 목록은 디자인 확인을 위한 임시 자료로 실제 연구 실적이 아닙니다.</p>
+<p class="archive-intro">저서, 학술지 논문과 학술발표를 하나의 목록으로 통합해 소개합니다.</p>
 
-{% if site.author.googlescholar %}
-  <p class="wordwrap"><a href="{{site.author.googlescholar}}">Google Scholar</a></p>
-{% endif %}
-
-{% include base_path %}
-{% include archive-search.html %}
-
-{% if site.publication_category %}
-  {% for category in site.publication_category %}
-    {% assign group = site.publications | where: "category", category[0] | sort: "date" | reverse %}
-    <details class="publication-group"{% if forloop.first %} open{% endif %}>
-      <summary>
-        <h2 class="publication-group-heading"><span class="publication-group-title">{{ category[1].title }} <span class="publication-count">({{ group.size }})</span></span><span class="publication-chevron" aria-hidden="true"></span></h2>
-      </summary>
-      <div class="publication-group-list">
-        {% for post in group %}
-          {% include archive-single.html %}
-        {% else %}
-          <p>등록 예정입니다.</p>
-        {% endfor %}
+{% assign publication_records = site.publications | sort: "order" %}
+<div class="publication-list" data-publication-list data-page-size="6" aria-label="연구 실적 목록">
+  {% for post in publication_records %}
+    <article class="publication-entry" data-publication-entry>
+      <div class="publication-entry__venue">{{ post.venue_label | default: post.year | escape }}</div>
+      <div class="publication-entry__body">
+        <h2 class="publication-entry__title">{{ post.title | escape }}</h2>
+        {% if post.authors %}<p class="publication-entry__authors">{{ post.authors | escape }}</p>{% endif %}
+        {% if post.citation %}<div class="publication-entry__citation">{{ post.citation | markdownify }}</div>{% endif %}
+        <ul class="publication-entry__links" aria-label="자료 링크">
+          {% if post.bibtex_file %}<li><a href="{{ post.bibtex_file }}" target="_blank" rel="noopener noreferrer">BibTeX</a></li>
+          {% elsif post.bibtex_url %}<li><a href="{{ post.bibtex_url }}" target="_blank" rel="noopener noreferrer">BibTeX</a></li>{% endif %}
+          {% if post.doi_url %}<li><a href="{{ post.doi_url }}" target="_blank" rel="noopener noreferrer">DOI</a></li>{% endif %}
+          {% if post.pdf_file %}<li><a href="{{ post.pdf_file }}" target="_blank" rel="noopener noreferrer">PDF</a></li>
+          {% elsif post.pdf_url %}<li><a href="{{ post.pdf_url }}" target="_blank" rel="noopener noreferrer">PDF</a></li>{% endif %}
+          {% if post.poster_file %}<li><a href="{{ post.poster_file }}" target="_blank" rel="noopener noreferrer">Poster</a></li>
+          {% elsif post.poster_url %}<li><a href="{{ post.poster_url }}" target="_blank" rel="noopener noreferrer">Poster</a></li>{% endif %}
+        </ul>
       </div>
-    </details>
-  {% endfor %}
-{% else %}
-  {% for post in site.publications reversed %}
-    {% include archive-single.html %}
+    </article>
   {% else %}
-    <p>등록 예정입니다.</p>
+    <p>등록된 연구 실적이 없습니다.</p>
   {% endfor %}
-{% endif %}
+</div>
+
+<nav class="publication-pagination" data-publication-pagination aria-label="연구 실적 페이지 이동" hidden>
+  <button class="publication-pagination__arrow" type="button" data-page-prev disabled aria-label="이전 페이지">이전</button>
+  <div class="publication-pagination__numbers" data-page-numbers></div>
+  <button class="publication-pagination__arrow" type="button" data-page-next aria-label="다음 페이지">다음</button>
+  <span class="publication-pagination__status" data-page-status aria-live="polite"></span>
+</nav>
+
+<script src="{{ '/assets/js/publications-pagination.js' | relative_url }}" defer></script>
