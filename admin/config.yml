@@ -182,7 +182,6 @@ collections:
       - { label: "제목", name: "title", widget: "string" }
       - { label: "게시일", name: "date", widget: "date", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", picker_utc: true }
       - { label: "주제", name: "topic", widget: "string", required: false }
-      - { label: "대표 이미지", name: "image", widget: "image", required: false, media_folder: "images/blog", public_folder: "/images/blog" }
       - { label: "요약", name: "excerpt", widget: "text" }
       - { label: "태그", name: "tags", widget: "list", required: false }
       - { label: "예시 자료 표시", name: "demo", widget: "hidden", default: false }
