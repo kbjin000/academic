@@ -1345,3 +1345,37 @@ body a.skip-link:focus {
   .publication-entry__authors, .publication-entry__citation { font-size: .82rem; }
   .publication-entry__links { font-size: .81rem; }
 }
+
+/* Publication type labels and expandable BibTeX source panel. */
+.publication-entry__type {
+  display: inline-flex; align-items: center; width: fit-content;
+  margin: .32rem 0 0; padding: .12rem .38rem;
+  border: 1px solid var(--global-border-color); border-radius: 3px;
+  color: var(--global-text-color-light); font-size: .68rem;
+  font-weight: 600; line-height: 1.4;
+}
+.publication-entry__links button {
+  border: 0; padding: 0; background: transparent;
+  color: #98564f; font: inherit; line-height: inherit;
+  cursor: pointer; text-decoration: none;
+}
+.publication-entry__links button:hover {
+  text-decoration: underline; text-underline-offset: .18em;
+}
+.publication-entry__links button:focus-visible {
+  outline: 2px solid var(--global-masthead-link-color);
+  outline-offset: 2px; border-radius: 2px;
+}
+.publication-bibtex-panel {
+  margin: .42rem 0 .25rem; border: 1px solid var(--global-border-color);
+  border-radius: 4px; background: rgba(120, 120, 120, .07);
+}
+.publication-bibtex-panel[hidden] { display: none !important; }
+.publication-bibtex-panel pre {
+  max-height: 24rem; overflow: auto; margin: 0; padding: .78rem;
+  color: var(--global-text-color); background: transparent;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: .72rem; line-height: 1.55; white-space: pre;
+}
+.publication-bibtex-panel code { font: inherit; }
+.home-publication-card__venue p { margin: 0; }

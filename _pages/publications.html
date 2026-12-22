@@ -10,21 +10,38 @@ author_profile: true
 {% assign publication_records = site.publications | sort: "order" %}
 <div class="publication-list" data-publication-list data-page-size="6" aria-label="연구 실적 목록">
   {% for post in publication_records %}
+    {% assign publication_kind_label = "학술발표" %}
+    {% case post.kind %}
+      {% when "book" %}{% assign publication_kind_label = "저서" %}
+      {% when "journal" %}{% assign publication_kind_label = "학술논문" %}
+      {% when "conference" %}{% assign publication_kind_label = "학술발표" %}
+    {% endcase %}
     <article class="publication-entry" data-publication-entry>
       <div class="publication-entry__venue">{{ post.venue_label | default: post.year | escape }}</div>
+      <span class="publication-entry__type">{{ publication_kind_label }}</span>
       <div class="publication-entry__body">
         <h2 class="publication-entry__title">{{ post.title | escape }}</h2>
         {% if post.authors %}<p class="publication-entry__authors">{{ post.authors | escape }}</p>{% endif %}
         {% if post.citation %}<div class="publication-entry__citation">{{ post.citation | markdownify }}</div>{% endif %}
         <ul class="publication-entry__links" aria-label="자료 링크">
-          {% if post.bibtex_file %}<li><a href="{{ post.bibtex_file }}" target="_blank" rel="noopener noreferrer">BibTeX</a></li>
-          {% elsif post.bibtex_url %}<li><a href="{{ post.bibtex_url }}" target="_blank" rel="noopener noreferrer">BibTeX</a></li>{% endif %}
+          {% if post.bibtex %}
+            <li><button class="publication-bibtex-toggle" type="button" data-bibtex-toggle aria-expanded="false" aria-controls="publication-bibtex-{{ forloop.index }}">BibTeX</button></li>
+          {% elsif post.bibtex_file %}
+            <li><a href="{{ post.bibtex_file }}" target="_blank" rel="noopener noreferrer">BibTeX</a></li>
+          {% elsif post.bibtex_url %}
+            <li><a href="{{ post.bibtex_url }}" target="_blank" rel="noopener noreferrer">BibTeX</a></li>
+          {% endif %}
           {% if post.doi_url %}<li><a href="{{ post.doi_url }}" target="_blank" rel="noopener noreferrer">DOI</a></li>{% endif %}
           {% if post.pdf_file %}<li><a href="{{ post.pdf_file }}" target="_blank" rel="noopener noreferrer">PDF</a></li>
           {% elsif post.pdf_url %}<li><a href="{{ post.pdf_url }}" target="_blank" rel="noopener noreferrer">PDF</a></li>{% endif %}
           {% if post.poster_file %}<li><a href="{{ post.poster_file }}" target="_blank" rel="noopener noreferrer">Poster</a></li>
           {% elsif post.poster_url %}<li><a href="{{ post.poster_url }}" target="_blank" rel="noopener noreferrer">Poster</a></li>{% endif %}
         </ul>
+        {% if post.bibtex %}
+          <div class="publication-bibtex-panel" id="publication-bibtex-{{ forloop.index }}" hidden>
+            <pre><code>{{ post.bibtex | escape }}</code></pre>
+          </div>
+        {% endif %}
       </div>
     </article>
   {% else %}

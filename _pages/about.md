@@ -73,7 +73,7 @@ redirect_from:
     </ul>
   </section>
 
-  {% assign recent_publications = site.publications | where_exp: "item", "item.demo != true" | sort: "order" | limit: 3 %}
+  {% assign recent_publications = site.publications | where_exp: "item", "item.demo != true" | sort: "order" %}
   <section class="home-section home-achievements" aria-labelledby="home-achievements-title">
     <div class="home-section__heading">
       <div>
@@ -84,11 +84,11 @@ redirect_from:
     </div>
     {% if recent_publications.size > 0 %}
       <div class="home-publication-grid">
-        {% for item in recent_publications %}
+        {% for item in recent_publications limit:3 %}
           <article class="home-publication-card">
-            <p class="home-publication-card__meta">{{ item.year }}{% if item.category %} · {{ item.category | replace: "manuscripts", "Journal Article" | replace: "books", "Book" | replace: "conferences", "Conference" }}{% endif %}</p>
+            <p class="home-publication-card__meta">{{ item.year }} · {% case item.kind %}{% when "book" %}저서{% when "journal" %}학술논문{% when "conference" %}학술발표{% endcase %}</p>
             <h3><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h3>
-            {% if item.venue %}<p class="home-publication-card__venue">{{ item.venue | escape }}</p>{% endif %}
+            {% if item.citation %}<div class="home-publication-card__venue">{{ item.citation | markdownify }}</div>{% endif %}
           </article>
         {% endfor %}
       </div>

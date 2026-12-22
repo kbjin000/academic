@@ -121,6 +121,7 @@ collections:
       - { label: "제목", name: "title", widget: "string" }
       - { label: "저자", name: "authors", widget: "string" }
       - { label: "게재 정보", name: "citation", widget: "string", hint: "저널·학회명에 *기울임* 표시를 사용할 수 있습니다." }
+      - { label: "BibTeX 내용", name: "bibtex", widget: "text", required: false, hint: "여기에 BibTeX 코드를 입력하면 목록의 BibTeX를 눌렀을 때 바로 펼쳐집니다." }
       - label: "BibTeX 파일 첨부"
         name: "bibtex_file"
         widget: "file"
