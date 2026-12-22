@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>URBANHIVE_LAB 관리자</title>
+  <style>
+    :root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif; color: #182230; background: #f4f6f8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 28px 16px; }
+    .panel { width: min(100%, 760px); background: #fff; border: 1px solid #dfe4ea; border-radius: 18px; padding: clamp(24px, 5vw, 44px); box-shadow: 0 16px 48px rgba(24,34,48,.08); }
+    .eyebrow { margin: 0 0 10px; color: #627184; font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+    h1 { margin: 0; font-size: clamp(25px, 4vw, 34px); letter-spacing: -.03em; }
+    .lead { margin: 14px 0 26px; color: #536273; line-height: 1.7; }
+    .steps { margin: 0; padding-left: 22px; line-height: 1.85; }
+    .steps li { padding-left: 5px; margin: 8px 0; }
+    .steps strong { color: #182230; }
+    .code { display: block; overflow-wrap: anywhere; margin-top: 5px; padding: 9px 11px; border-radius: 8px; background: #f1f4f7; color: #354457; font: 13px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 9px; background: #172b4d; color: white; text-decoration: none; font-weight: 650; }
+    .button.secondary { background: #edf1f5; color: #243247; }
+    .note { margin-top: 24px; padding-top: 18px; border-top: 1px solid #e6eaf0; color: #657386; font-size: 13px; line-height: 1.65; }
+    #loading { color: #627184; font-size: 14px; }
+    .error { color: #a33a2b; }
+  </style>
+</head>
+<body>
+  <main class="panel" id="setup-panel">
+    <p class="eyebrow">URBANHIVE_LAB · CONTENT MANAGEMENT</p>
+    <h1>관리자 연결 설정</h1>
+    <p class="lead">홈페이지 관리자 화면을 처음 연결하는 단계입니다. 아래 설정을 한 번 완료하면 이후에는 이 페이지에서 로그인하여 구성원, 사진, 연구 실적, 프로젝트와 게시물을 직접 수정할 수 있습니다.</p>
+    <ol class="steps">
+      <li><strong>Decap Turbo 계정 만들기</strong><br>Google, GitHub 또는 이메일로 가입합니다. 무료 요금제는 사이트 1개와 관리자 1명을 지원합니다.</li>
+      <li><strong>GitHub 저장소 연결하기</strong><br>조직 메뉴의 Git connection에서 GitHub App을 설치하고 아래 저장소만 선택합니다.<span class="code">kbjin000/academic</span></li>
+      <li><strong>관리자 사이트 만들기</strong><br>Sites에서 새 사이트를 만들고 다음 값을 입력합니다.
+        <span class="code">Site name: URBANHIVE_LAB</span>
+        <span class="code">Provider: GitHub</span>
+        <span class="code">Repository: kbjin000/academic</span>
+        <span class="code">Branch: master</span>
+        <span class="code">Config path: admin/config.yml</span>
+        <span class="code">Admin URL: https://kbjin000.github.io/academic/admin/</span>
+      </li>
+      <li><strong>Site ID 전달하기</strong><br>생성된 사이트의 Overview에서 Site ID를 복사해 이 대화에 보내주세요. 관리자 로그인과 저장 기능을 최종 연결하겠습니다.</li>
+    </ol>
+    <div class="actions">
+      <a class="button" href="https://turbo.decapcms.org/" target="_blank" rel="noopener noreferrer">Decap Turbo 가입 및 연결</a>
+      <a class="button secondary" href="https://decapcms.org/docs/turbo-getting-started/" target="_blank" rel="noopener noreferrer">설정 안내</a>
+    </div>
+    <p class="note">보안 안내: 관리자 비밀번호나 GitHub 토큰을 홈페이지 코드에 저장하지 않습니다. 로그인은 Decap Turbo가 처리하며, 콘텐츠 저장은 연결된 저장소로 전달됩니다.</p>
+    <p id="loading" hidden>관리자 설정을 확인하고 있습니다.</p>
+  </main>
+  <script>
+    (async function () {
+      const panel = document.getElementById("setup-panel");
+      const loading = document.getElementById("loading");
+      try {
+        const response = await fetch("./config.yml", { cache: "no-store" });
+        if (!response.ok) throw new Error("관리자 설정 파일을 불러오지 못했습니다.");
+        const config = await response.text();
+        const match = config.match(/^\s*turbo_site_id:\s*["']?([^\s"'#]+)["']?\s*$/m);
+        if (!match || match[1] === "REPLACE_WITH_TURBO_SITE_ID") return;
+        document.body.innerHTML = "";
+        const script = document.createElement("script");
+        script.src = "https://cdn.jsdelivr.net/npm/decap-cms@^3.17.0/dist/decap-cms.js";
+        script.async = true;
+        document.body.appendChild(script);
+      } catch (error) {
+        loading.hidden = false;
+        loading.className = "error";
+        loading.textContent = error.message || "관리자 설정을 확인하지 못했습니다.";
+      }
+    })();
+  </script>
+</body>
+</html>

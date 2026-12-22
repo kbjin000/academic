@@ -802,13 +802,7 @@ body {
   background-position: center;
   background-repeat: no-repeat;
 }
-/* Each person has an independent image file for simple replacement. */
-.people-card__portrait.portrait--01 { background-image: url("{{ '/images/people/grad-01.webp' | relative_url }}"); }
-.people-card__portrait.portrait--02 { background-image: url("{{ '/images/people/grad-02.webp' | relative_url }}"); }
-.people-card__portrait.portrait--03 { background-image: url("{{ '/images/people/grad-03.webp' | relative_url }}"); }
-.people-card__portrait.portrait--04 { background-image: url("{{ '/images/people/undergrad-01.webp' | relative_url }}"); }
-.people-card__portrait.portrait--05 { background-image: url("{{ '/images/people/undergrad-02.webp' | relative_url }}"); }
-.people-card__portrait.portrait--06 { background-image: url("{{ '/images/people/undergrad-03.webp' | relative_url }}"); }
+/* Portraits are assigned per member in _data/people.yml. */
 .people-card__identity {
   min-width: 0;
 }

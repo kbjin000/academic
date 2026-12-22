@@ -1,0 +1,208 @@
+# URBANHIVE_LAB content manager
+# After creating the site in Decap Turbo, replace the placeholder below with its Site ID.
+backend:
+  name: turbo-github
+  turbo_site_id: "REPLACE_WITH_TURBO_SITE_ID"
+  branch: master
+
+site_url: "https://kbjin000.github.io/academic"
+display_url: "https://kbjin000.github.io/academic"
+logo_url: "/academic/images/urbanhive-avatar.webp"
+locale: "ko"
+
+publish_mode: simple
+media_folder: "images/uploads"
+public_folder: "/academic/images/uploads"
+
+collections:
+  - name: "lab_settings"
+    label: "연구실 기본 정보"
+    editor:
+      preview: false
+    files:
+      - name: "people"
+        label: "구성원 관리"
+        file: "_data/people.yml"
+        fields:
+          - label: "대학원생"
+            name: "graduate"
+            widget: "list"
+            label_singular: "대학원생 추가"
+            summary: "{{fields.name}} · {{fields.role}}"
+            fields:
+              - { label: "이름", name: "name", widget: "string" }
+              - { label: "과정 및 연구 분야", name: "role", widget: "string" }
+              - label: "프로필 사진"
+                name: "photo"
+                widget: "image"
+                required: false
+                media_folder: "/images/people"
+                public_folder: "/academic/images/people"
+                choose_url: false
+              - { label: "소개", name: "bio", widget: "text" }
+              - { label: "키워드", name: "tags", widget: "list", required: false }
+              - { label: "관심 주제 (한 줄)", name: "interest", widget: "string", hint: "짧은 키워드 중심으로 입력하면 카드에서 한 줄로 표시됩니다." }
+              - { label: "연구 방법 (한 줄)", name: "method", widget: "string", hint: "예: GIS 네트워크·공간통계" }
+          - label: "학부연구생"
+            name: "undergraduate"
+            widget: "list"
+            label_singular: "학부연구생 추가"
+            summary: "{{fields.name}} · {{fields.role}}"
+            fields:
+              - { label: "이름", name: "name", widget: "string" }
+              - { label: "과정 및 연구 분야", name: "role", widget: "string" }
+              - label: "프로필 사진"
+                name: "photo"
+                widget: "image"
+                required: false
+                media_folder: "/images/people"
+                public_folder: "/academic/images/people"
+                choose_url: false
+              - { label: "소개", name: "bio", widget: "text" }
+              - { label: "키워드", name: "tags", widget: "list", required: false }
+              - { label: "관심 주제 (한 줄)", name: "interest", widget: "string", hint: "짧은 키워드 중심으로 입력하면 카드에서 한 줄로 표시됩니다." }
+              - { label: "참여 활동 (한 줄)", name: "activity", widget: "string" }
+
+      - name: "about"
+        label: "홈페이지 소개"
+        file: "_pages/about.md"
+        fields:
+          - { label: "Permalink", name: "permalink", widget: "hidden" }
+          - { label: "Title", name: "title", widget: "hidden" }
+          - { label: "Author profile", name: "author_profile", widget: "hidden" }
+          - { label: "Redirects", name: "redirect_from", widget: "hidden" }
+          - { label: "소개 내용", name: "body", widget: "markdown" }
+
+      - name: "cv"
+        label: "이력서"
+        file: "_pages/cv.md"
+        fields:
+          - { label: "Layout", name: "layout", widget: "hidden" }
+          - { label: "Title", name: "title", widget: "hidden" }
+          - { label: "Permalink", name: "permalink", widget: "hidden" }
+          - { label: "Author profile", name: "author_profile", widget: "hidden" }
+          - { label: "Redirects", name: "redirect_from", widget: "hidden" }
+          - { label: "이력서 내용", name: "body", widget: "markdown" }
+
+      - name: "navigation"
+        label: "상단 메뉴"
+        file: "_data/navigation.yml"
+        fields:
+          - label: "메뉴 항목"
+            name: "main"
+            widget: "list"
+            summary: "{{fields.title}} → {{fields.url}}"
+            fields:
+              - { label: "메뉴 이름", name: "title", widget: "string" }
+              - { label: "연결 주소", name: "url", widget: "string" }
+
+  - name: "publications"
+    label: "연구 실적"
+    folder: "_publications"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{slug}}"
+    editor:
+      preview: false
+    fields:
+      - { label: "Collection", name: "collection", widget: "hidden", default: "publications" }
+      - { label: "제목", name: "title", widget: "string" }
+      - label: "실적 유형"
+        name: "category"
+        widget: "select"
+        options:
+          - { label: "저서", value: "books" }
+          - { label: "학술지 논문", value: "manuscripts" }
+          - { label: "학술대회", value: "conferences" }
+      - { label: "발행일", name: "date", widget: "date", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", picker_utc: true }
+      - { label: "학술지·출판사·학술대회", name: "venue", widget: "string", required: false }
+      - { label: "권·호·페이지", name: "volume", widget: "string", required: false }
+      - { label: "저자", name: "authors", widget: "string", required: false }
+      - { label: "DOI 또는 원문 주소", name: "paperurl", widget: "string", required: false }
+      - { label: "요약", name: "excerpt", widget: "text" }
+      - { label: "기존 주소(필요할 때만)", name: "permalink", widget: "string", required: false }
+      - { label: "예시 자료 표시", name: "demo", widget: "hidden", default: false }
+      - { label: "상세 내용", name: "body", widget: "markdown" }
+
+  - name: "portfolio"
+    label: "연구 프로젝트"
+    folder: "_portfolio"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{slug}}"
+    editor:
+      preview: false
+    fields:
+      - { label: "Collection", name: "collection", widget: "hidden", default: "portfolio" }
+      - { label: "프로젝트명", name: "title", widget: "string" }
+      - { label: "기준일", name: "date", widget: "date", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", picker_utc: true }
+      - { label: "수행 기간", name: "period", widget: "string", required: false }
+      - { label: "발주·협력 기관", name: "client", widget: "string", required: false }
+      - { label: "대표 이미지", name: "image", widget: "image", required: false, media_folder: "/images/uploads", public_folder: "/academic/images/uploads", choose_url: false }
+      - { label: "요약", name: "excerpt", widget: "text" }
+      - { label: "기존 주소(필요할 때만)", name: "permalink", widget: "string", required: false }
+      - { label: "예시 자료 표시", name: "demo", widget: "hidden", default: false }
+      - { label: "상세 내용", name: "body", widget: "markdown" }
+
+  - name: "teaching"
+    label: "강의 및 교육"
+    folder: "_teaching"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{slug}}"
+    editor:
+      preview: false
+    fields:
+      - { label: "Collection", name: "collection", widget: "hidden", default: "teaching" }
+      - { label: "강의명", name: "title", widget: "string" }
+      - { label: "강의 유형", name: "type", widget: "string", required: false }
+      - { label: "학기", name: "semester", widget: "string", required: false }
+      - { label: "정렬 순서", name: "order", widget: "number", required: false, value_type: "int" }
+      - { label: "학교·기관", name: "venue", widget: "string", required: false }
+      - { label: "시작일", name: "date", widget: "date", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", picker_utc: true }
+      - { label: "학습 목표", name: "goals", widget: "list", required: false }
+      - { label: "요약", name: "excerpt", widget: "text" }
+      - { label: "기존 주소(필요할 때만)", name: "permalink", widget: "string", required: false }
+      - { label: "예시 자료 표시", name: "demo", widget: "hidden", default: false }
+      - { label: "상세 내용", name: "body", widget: "markdown" }
+
+  - name: "blog"
+    label: "소식 및 연구 노트"
+    folder: "_posts"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    editor:
+      preview: false
+    fields:
+      - { label: "제목", name: "title", widget: "string" }
+      - { label: "게시일", name: "date", widget: "date", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", picker_utc: true }
+      - { label: "주제", name: "topic", widget: "string", required: false }
+      - { label: "요약", name: "excerpt", widget: "text" }
+      - { label: "태그", name: "tags", widget: "list", required: false }
+      - { label: "예시 자료 표시", name: "demo", widget: "hidden", default: false }
+      - { label: "본문", name: "body", widget: "markdown" }
+
+  - name: "talks"
+    label: "학술 발표 및 행사"
+    folder: "_talks"
+    create: true
+    extension: "md"
+    format: "frontmatter"
+    slug: "{{slug}}"
+    editor:
+      preview: false
+    fields:
+      - { label: "Collection", name: "collection", widget: "hidden", default: "talks" }
+      - { label: "발표명", name: "title", widget: "string" }
+      - { label: "발표일", name: "date", widget: "date", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", picker_utc: true }
+      - { label: "행사 유형", name: "type", widget: "string", required: false }
+      - { label: "학회·기관", name: "venue", widget: "string", required: false }
+      - { label: "장소", name: "location", widget: "string", required: false }
+      - { label: "자료 주소", name: "slidesurl", widget: "string", required: false }
+      - { label: "요약", name: "excerpt", widget: "text", required: false }
+      - { label: "상세 내용", name: "body", widget: "markdown" }
