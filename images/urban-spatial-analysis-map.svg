@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">Urban spatial analysis conceptual map</title>
+<desc id="desc">A stylized city map with street blocks, green spaces, a river, transit corridors and spatial analysis nodes.</desc>
+<defs>
+  <pattern id="minorGrid" width="42" height="42" patternUnits="userSpaceOnUse">
+    <path d="M42 0H0V42" fill="none" stroke="#c9c9bd" stroke-width="1.1"/>
+    <path d="M21 0V42M0 21H42" fill="none" stroke="#d9d8ce" stroke-width=".55"/>
+  </pattern>
+  <pattern id="blocks" width="84" height="84" patternUnits="userSpaceOnUse">
+    <rect x="7" y="8" width="25" height="20" rx="1" fill="#d6d8d1"/>
+    <rect x="39" y="8" width="36" height="20" rx="1" fill="#cfd3cc"/>
+    <rect x="7" y="37" width="25" height="38" rx="1" fill="#e0ded3"/>
+    <rect x="39" y="37" width="36" height="38" rx="1" fill="#d4d7d0"/>
+    <path d="M32 0V84M0 32H84" stroke="#f8f6ef" stroke-width="5"/>
+  </pattern>
+  <clipPath id="mapClip"><rect x="0" y="0" width="1200" height="900" rx="18"/></clipPath>
+  <linearGradient id="river" x1="0" x2="1" y1="0" y2="1">
+    <stop offset="0" stop-color="#739da0"/>
+    <stop offset="1" stop-color="#456f79"/>
+  </linearGradient>
+  <radialGradient id="centerHeat">
+    <stop offset="0" stop-color="#d77c55" stop-opacity=".56"/>
+    <stop offset=".52" stop-color="#e7b28d" stop-opacity=".27"/>
+    <stop offset="1" stop-color="#e7b28d" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<g clip-path="url(#mapClip)">
+  <rect width="1200" height="900" fill="#f2f0e8"/>
+  <rect width="1200" height="900" fill="url(#minorGrid)" opacity=".8"/>
+  <path d="M-70 10L250 -30 330 95 274 212 118 280 -40 222Z" fill="#78917a" opacity=".82"/>
+  <path d="M-45 34L215 0 282 105 235 190 104 246 -25 202M-25 88L180 35 245 110 205 170 85 220" fill="none" stroke="#d2dccb" stroke-width="2" opacity=".8"/>
+  <path d="M900 -40L1260 -30 1260 210 1130 260 1000 200Z" fill="#9aac83" opacity=".58"/>
+  <path d="M20 700L190 660 290 740 260 940 -20 940Z" fill="#78917a" opacity=".58"/>
+  <path d="M930 550L1170 470 1240 650 1190 920 930 920 870 760Z" fill="#9aac83" opacity=".48"/>
+  <rect x="170" y="110" width="920" height="690" fill="url(#blocks)" opacity=".9" transform="rotate(-8 630 455)"/>
+  <path d="M820 -70C760 90 850 200 805 320S745 510 830 610 900 810 1080 980" fill="none" stroke="#f2f0e8" stroke-width="122"/>
+  <path d="M820 -70C760 90 850 200 805 320S745 510 830 610 900 810 1080 980" fill="none" stroke="url(#river)" stroke-width="104"/>
+  <path d="M820 -70C760 90 850 200 805 320S745 510 830 610 900 810 1080 980" fill="none" stroke="#c4d8d2" stroke-width="3" opacity=".8"/>
+  <path d="M580 110L700 170 660 270 540 250Z" fill="#8ca17c"/>
+  <path d="M330 570L460 530 500 635 390 680Z" fill="#90a27d"/>
+  <path d="M930 315L1050 290 1110 385 990 430Z" fill="#8ca17c"/>
+  <path d="M180 350L310 320 345 410 220 445Z" fill="#a3b18b"/>
+  <g fill="none" stroke="#fffdf6" stroke-width="12" opacity=".94">
+    <path d="M-30 570L360 480 630 445 950 355 1240 300"/>
+    <path d="M420 -30L470 240 520 450 575 940"/>
+    <path d="M80 190L360 300 610 400 820 505 1120 690"/>
+    <path d="M120 780L380 650 610 560 900 480 1220 420"/>
+  </g>
+  <g fill="none" stroke="#d6d2c6" stroke-width="2.2" opacity=".95">
+    <path d="M-30 570L360 480 630 445 950 355 1240 300"/>
+    <path d="M420 -30L470 240 520 450 575 940"/>
+    <path d="M80 190L360 300 610 400 820 505 1120 690"/>
+    <path d="M120 780L380 650 610 560 900 480 1220 420"/>
+  </g>
+  <ellipse cx="570" cy="450" rx="310" ry="245" fill="url(#centerHeat)"/>
+  <g fill="none" stroke="#d77c55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-20 590L310 505 565 450 830 370 1210 290"/>
+    <path d="M450 -20L480 230 565 450 640 920"/>
+  </g>
+  <g fill="none" stroke="#356b73" stroke-width="4" stroke-dasharray="14 12" opacity=".95">
+    <path d="M120 90C300 180 380 225 500 260S770 220 950 120 1110 70 1240 120"/>
+    <path d="M80 820C250 735 360 700 520 650S830 700 1000 810 1130 860 1230 820"/>
+  </g>
+  <g fill="#f7f4eb" stroke="#d77c55" stroke-width="6">
+    <circle cx="565" cy="450" r="17"/>
+    <circle cx="310" cy="505" r="11"/>
+    <circle cx="830" cy="370" r="11"/>
+    <circle cx="480" cy="230" r="10"/>
+    <circle cx="640" cy="640" r="10"/>
+  </g>
+  <g fill="#f7f4eb" stroke="#356b73" stroke-width="5">
+    <circle cx="500" cy="260" r="9"/>
+    <circle cx="950" cy="120" r="9"/>
+    <circle cx="520" cy="650" r="9"/>
+    <circle cx="1000" cy="810" r="9"/>
+  </g>
+  <g fill="none" stroke="#6f8e76" stroke-width="2" opacity=".55">
+    <path d="M35 295C120 250 180 275 240 240S365 250 410 210"/>
+    <path d="M25 320C120 275 185 300 245 265S365 275 420 235"/>
+    <path d="M20 345C120 300 190 325 250 290S365 300 430 260"/>
+  </g>
+</g>
+<rect x="1" y="1" width="1198" height="898" rx="18" fill="none" stroke="#d8d5ca" stroke-width="2"/>
+</svg>

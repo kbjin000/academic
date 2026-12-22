@@ -7,57 +7,116 @@ redirect_from:
   - /about.html
 ---
 
-URBANHIVE_LAB은 건축과 도시계획을 바탕으로 도시가 변화하는 방식과 그 속에서 살아가는 사람들의 일상에 주목합니다. 공간에 관한 다양한 질문을 연구와 교육으로 연결하고, 더 나은 생활환경을 위한 가능성을 모색하는 연구실을 지향합니다. 이 홈페이지는 이러한 탐구의 과정과 결과를 기록하고 공유하기 위한 공간입니다.
+<div class="home-redesign">
 
-## Research Overview
+  <section class="home-hero" aria-labelledby="home-hero-title">
+    <div class="home-hero__copy">
+      <p class="home-eyebrow">URBANHIVE_LAB · ARCHITECTURE &amp; URBAN RESEARCH</p>
+      <h1 id="home-hero-title">건축과 도시계획으로<br>도시의 일상을 연구합니다.</h1>
+      <p class="home-hero__summary">도시의 공간 구조와 사람들의 일상을 연결해 읽고, 공간데이터와 현장에 기반한 분석으로 더 나은 생활환경의 가능성을 탐구합니다.</p>
+      <div class="home-hero__links">
+        <a href="{{ '/publications/' | relative_url }}">연구 성과 보기 <span aria-hidden="true">→</span></a>
+        <a href="{{ '/portfolio/' | relative_url }}">프로젝트 보기 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <figure class="home-hero__visual">
+      <img src="{{ '/images/urban-spatial-analysis-map.svg' | relative_url }}" alt="도시의 가로망, 녹지, 하천과 이동 네트워크를 표현한 도시공간 분석 개념도" width="1200" height="900" fetchpriority="high">
+      <figcaption>URBAN SPATIAL ANALYSIS · CONCEPTUAL MAP</figcaption>
+    </figure>
+  </section>
 
-URBANHIVE_LAB은 도시의 공간적 구조와 그 안에서 살아가는 사람들의 일상을 연결하여 이해하는 연구실을 지향합니다. 도시를 건축물과 도로의 집합이 아닌 사회적 관계, 경제 활동, 자연환경 및 기술이 중첩되는 복합적 시스템으로 바라봅니다. 빠르게 변화하는 도시 환경 속에서 사람들의 이동, 주거, 생활 인프라와 지역 공동체가 어떻게 서로 영향을 주고받는지 살펴보고, 보다 지속가능하고 포용적인 도시 환경을 조성하기 위한 연구의 방향을 모색합니다.
+  <section class="home-section" aria-labelledby="home-interests-title">
+    <div class="home-section__heading">
+      <div>
+        <p class="home-eyebrow">RESEARCH FOCUS</p>
+        <h2 id="home-interests-title">Research Interests</h2>
+      </div>
+      <p class="home-section__intro">도시 공간과 일상을 연결하는 네 가지 연구 분야</p>
+    </div>
+    <div class="home-interest-grid">
+      <article class="home-interest-card">
+        <span class="home-interest-card__number">01</span>
+        <h3>Urban Spatial Analysis <span>도시공간 분석</span></h3>
+        <p>도시 형태와 가로망, 생활권 구조를 분석해 접근성과 지역 간 공간적 차이를 살펴봅니다.</p>
+      </article>
+      <article class="home-interest-card">
+        <span class="home-interest-card__number">02</span>
+        <h3>Urban Data &amp; GIS <span>도시데이터와 공간정보</span></h3>
+        <p>GIS·공공데이터·공간통계를 결합해 도시 변화와 지역별 공간 패턴을 해석합니다.</p>
+      </article>
+      <article class="home-interest-card">
+        <span class="home-interest-card__number">03</span>
+        <h3>Housing &amp; Community <span>주거환경과 지역사회</span></h3>
+        <p>주거환경, 생활 인프라와 공동체의 관계를 통해 일상적 삶의 조건을 연구합니다.</p>
+      </article>
+      <article class="home-interest-card">
+        <span class="home-interest-card__number">04</span>
+        <h3>Sustainable &amp; Resilient Cities <span>지속가능한 도시와 회복력</span></h3>
+        <p>보행·대중교통·녹지와 기후 적응을 연결해 지속가능한 도시환경을 탐색합니다.</p>
+      </article>
+    </div>
+  </section>
 
-도시 공간에서 발견되는 현상을 설명하기 위해 지도와 공간정보, 통계 자료, 현장 관찰 및 지역의 맥락을 종합적으로 검토합니다. 정량 분석이 보여주는 공간적 패턴과 실제 생활에서 경험하는 도시의 차이를 함께 살펴본다는 점을 중요하게 생각합니다. 이를 통해 도시계획과 설계, 공공정책, 지역사회가 공유할 수 있는 실질적인 근거를 마련하는 것을 목표로 합니다.
+  <section class="home-methods" aria-labelledby="home-methods-title">
+    <div class="home-section__heading">
+      <div>
+        <p class="home-eyebrow">RESEARCH METHODS</p>
+        <h2 id="home-methods-title">Methods</h2>
+      </div>
+    </div>
+    <ul class="home-method-list">
+      <li>GIS &amp; Spatial Analysis</li>
+      <li>Spatial Statistics</li>
+      <li>Network Accessibility</li>
+      <li>Field Observation</li>
+      <li>Evidence-based Planning</li>
+    </ul>
+  </section>
 
-## Research Interests
+  {% assign recent_publications = site.publications | where_exp: "item", "item.demo != true" | sort: "date" | reverse | limit: 3 %}
+  <section class="home-section home-achievements" aria-labelledby="home-achievements-title">
+    <div class="home-section__heading">
+      <div>
+        <p class="home-eyebrow">SELECTED OUTPUT</p>
+        <h2 id="home-achievements-title">Recent Publications</h2>
+      </div>
+      <a class="home-section__more" href="{{ '/publications/' | relative_url }}">전체 성과 보기 <span aria-hidden="true">→</span></a>
+    </div>
+    {% if recent_publications.size > 0 %}
+      <div class="home-publication-grid">
+        {% for item in recent_publications %}
+          <article class="home-publication-card">
+            <p class="home-publication-card__meta">{{ item.date | date: "%Y" }}{% if item.category %} · {{ item.category | replace: "manuscripts", "Journal Article" | replace: "books", "Book" | replace: "conferences", "Conference" }}{% endif %}</p>
+            <h3><a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a></h3>
+            {% if item.venue %}<p class="home-publication-card__venue">{{ item.venue | escape }}</p>{% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="home-achievements__empty">실제 논문·저서 정보가 등록되면 최신 성과 3건이 이곳에 자동으로 표시됩니다.</p>
+    {% endif %}
+  </section>
 
-### Urban Spatial Analysis · 도시공간 분석
+  <section class="home-lead" aria-labelledby="home-lead-title">
+    <div class="home-lead__portrait">
+      {% if site.author.avatar contains "://" %}
+        <img src="{{ site.author.avatar }}" alt="{{ site.author.name | default: 'URBANHIVE_LAB 연구책임자' }}">
+      {% else %}
+        <img src="{{ site.author.avatar | prepend: '/images/' | prepend: site.baseurl }}" alt="{{ site.author.name | default: 'URBANHIVE_LAB 연구책임자' }}">
+      {% endif %}
+    </div>
+    <div class="home-lead__content">
+      <p class="home-eyebrow">PRINCIPAL INVESTIGATOR</p>
+      <h2 id="home-lead-title">연구책임자 소개</h2>
+      {% if site.author.name %}
+        <p class="home-lead__name">{{ site.author.name | escape }}</p>
+      {% else %}
+        <p class="home-lead__name">URBANHIVE_LAB</p>
+      {% endif %}
+      <p class="home-lead__credentials">교토대학교 박사 <span aria-hidden="true">·</span> AURI 연구 경력</p>
+      <p class="home-lead__bio">건축과 도시계획의 관점에서 도시공간의 구조와 변화, 생활환경의 질을 연구합니다.</p>
+      <a class="home-section__more" href="{{ '/people/' | relative_url }}">연구실 구성원 보기 <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
 
-도시의 토지 이용, 가로망, 건축물과 생활권의 구조를 분석하고, 공간의 형태가 시민의 활동 및 지역의 기능에 어떻게 영향을 미치는지 탐구합니다. 특히 주거지에서 일자리, 대중교통, 의료 및 교육시설에 이르는 접근성의 차이를 살펴봄으로써 지역별 생활환경과 공간적 형평성을 이해합니다.
-
-### Urban Data and GIS · 도시데이터와 공간정보
-
-GIS, 공공데이터, 공간통계와 시각화 기술을 활용하여 도시 문제를 분석하는 방법에 관심을 둡니다. 서로 다른 출처의 공간정보를 결합하고, 분석 단위와 지표의 의미, 데이터의 한계를 고려하여 도시의 변화와 지역 간 차이를 설명하는 연구 방법을 모색합니다.
-
-### Housing and Community · 주거환경과 지역사회
-
-주거환경의 질과 생활 인프라, 지역의 특성 및 공동체의 관계를 살펴봅니다. 인구구조 변화, 지역의 쇠퇴와 재생, 주거 접근성, 공공 공간의 역할 등 시민의 일상과 밀접한 문제를 연구 주제로 고려합니다.
-
-### Sustainable and Resilient Cities · 지속가능한 도시와 회복력
-
-보행 및 대중교통 중심의 도시, 녹지와 열린 공간, 기후변화에 대한 대응 및 안전한 생활환경에 주목합니다. 환경적 지속가능성과 사회적 포용성을 함께 고려하여 장기적으로 변화에 적응할 수 있는 도시의 조건을 탐구합니다.
-
-## Research Methods
-
-도시 연구는 질문의 성격에 맞는 방법을 선택하는 것에서 출발합니다. 공간정보를 활용해 도시의 전체적인 구조를 파악하고, 사례 조사와 현장 관찰을 통해 통계 자료만으로 설명하기 어려운 지역의 특성을 이해할 수 있습니다. 분석 과정에서는 자료의 출처, 수집 시점, 공간 단위 및 지표의 정의를 명확히 기록하여 결과를 해석하고 재현할 수 있도록 합니다.
-
-- **Spatial Analysis:** 공간 분포, 접근성, 네트워크와 생활권 분석
-- **Data Visualization:** 지도, 도표 및 공간적 패턴의 시각화
-- **Comparative Research:** 지역 간 비교와 국내외 도시 사례 검토
-- **Field Observation:** 지역의 실제 환경과 이용 행태에 관한 관찰
-- **Evidence-based Planning:** 분석 결과를 계획·정책의 개선 방향과 연결
-
-분석 결과를 단순히 수치로 제시하는 데 그치지 않고, 해당 현상이 어떤 공간적·사회적 조건에서 발생했는지 해석하는 과정도 중요합니다. 연구 방법의 적합성과 데이터의 한계를 함께 설명하고, 결과를 누구나 이해할 수 있는 지도와 글, 시각 자료로 전달하는 것을 지향합니다.
-
-## Research Questions
-
-- 일상생활에 필요한 시설과 서비스에 대한 접근성은 지역마다 어떻게 다른가?
-- 도시의 가로 구조와 대중교통 연결성은 보행 및 이동의 편의성과 어떤 관계를 갖는가?
-- 인구 및 산업 구조의 변화는 도시 공간과 주거환경에 어떻게 나타나는가?
-- 공공 공간과 녹지, 생활 인프라는 지역의 지속가능성과 삶의 질에 어떻게 기여할 수 있는가?
-
-이러한 질문들은 향후 연구 방향을 구체화하기 위한 임시 질문이며, 실제 연구 프로젝트와 자료에 맞춰 세부적으로 발전시킬 예정입니다.
-
-## Lab Activities
-
-연구 결과와 학술 성과는 [Publications]({{ site.baseurl }}/publications/)에 유형별로 정리하고, 강의 자료와 공간분석 실습에 관한 내용은 [Teaching]({{ site.baseurl }}/teaching/)에 공유합니다. 지도, 도시 사례 및 분석 프로젝트는 [Portfolio]({{ site.baseurl }}/portfolio/)에서 확인할 수 있으며, 연구 과정에서 발견한 아이디어와 도구 활용법, 도시 관련 기록은 [Blog Posts]({{ site.baseurl }}/year-archive/)에 축적합니다.
-
-## Looking Ahead
-
-URBANHIVE_LAB의 홈페이지는 연구와 교육, 프로젝트 기록을 지속적으로 축적하는 열린 아카이브를 목표로 합니다. 앞으로 실제 연구 논문과 저서, 도시 공간 분석 사례, 학술 행사와 교육 활동을 차례로 추가하고, 도시를 이해하는 다양한 관점과 연구 방법을 공유하는 공간으로 발전시킬 예정입니다.
+</div>
