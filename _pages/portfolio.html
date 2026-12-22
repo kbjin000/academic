@@ -7,17 +7,144 @@ author_profile: true
 
 <p class="archive-intro">지방자치단체 및 공공기관과 협력하는 연구 프로젝트를 정리합니다. 현재 목록의 기간과 기관명은 디자인 확인용 가상 정보이며 실제 수행 실적이 아닙니다.</p>
 
-
 {% include base_path %}
-{% include archive-search.html %}
-
-
 {% assign projects = site.portfolio | sort: "date" | reverse %}
-{% for post in projects %}
-  {% include archive-single.html %}
-{% endfor %}
 
+<section class="portfolio-archive" data-portfolio-archive data-page-size="5" aria-label="연구 프로젝트 목록">
+  <div class="portfolio-archive__tools">
+    <label class="sr-only" for="portfolio-search">프로젝트 검색</label>
+    <input id="portfolio-search" class="portfolio-archive__search" type="search" placeholder="프로젝트명·기관·기간·내용 검색" autocomplete="off">
+    <span class="portfolio-archive__status" data-portfolio-status role="status" aria-live="polite"></span>
+  </div>
+
+  <div class="portfolio-grid" data-portfolio-grid>
+    {% for post in projects %}
+      <article class="portfolio-card" data-portfolio-card data-search-text="{{ post.title | append: ' ' | append: post.client | append: ' ' | append: post.period | append: ' ' | append: post.excerpt | append: ' ' | append: post.content | strip_html | normalize_whitespace | escape }}">
+        <p class="portfolio-card__meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time></p>
+        <h2 class="portfolio-card__title"><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+
+        {% if post.period or post.client %}
+          <dl class="portfolio-card__details">
+            {% if post.period %}<div><dt>수행 기간</dt><dd>{{ post.period | escape }}</dd></div>{% endif %}
+            {% if post.client %}<div><dt>발주·협력 기관</dt><dd>{{ post.client | escape }}</dd></div>{% endif %}
+          </dl>
+        {% endif %}
+
+        {% if post.excerpt %}
+          <p class="portfolio-card__excerpt">{{ post.excerpt | strip_html | normalize_whitespace | escape }}</p>
+        {% endif %}
+
+        <a class="portfolio-card__read-more" href="{{ post.url | relative_url }}">프로젝트 보기 <span aria-hidden="true">→</span></a>
+      </article>
+    {% endfor %}
+  </div>
+
+  <p class="portfolio-archive__empty" data-portfolio-empty hidden>검색 결과가 없습니다. 다른 검색어를 입력해 주세요.</p>
+  <nav class="blog-pagination portfolio-pagination" data-portfolio-pagination aria-label="프로젝트 페이지 이동"></nav>
+</section>
 
 {% if site.portfolio.size == 0 %}
-<p>등록 예정입니다.</p>
+  <p>등록 예정입니다.</p>
 {% endif %}
+
+<script>
+(function () {
+  const archive = document.querySelector('[data-portfolio-archive]');
+  if (!archive) return;
+
+  const grid = archive.querySelector('[data-portfolio-grid]');
+  const cards = Array.from(grid.querySelectorAll('[data-portfolio-card]'));
+  const pager = archive.querySelector('[data-portfolio-pagination]');
+  const input = archive.querySelector('#portfolio-search');
+  const status = archive.querySelector('[data-portfolio-status]');
+  const empty = archive.querySelector('[data-portfolio-empty]');
+  const pageSize = Math.max(1, Number(archive.dataset.pageSize) || 5);
+  let currentPage = Math.max(1, Number(new URLSearchParams(window.location.search).get('page')) || 1);
+  let filteredCards = cards.slice();
+
+  const normalize = value => String(value || '').normalize('NFKC').toLocaleLowerCase().trim();
+
+  function pageCount() {
+    return Math.max(1, Math.ceil(filteredCards.length / pageSize));
+  }
+
+  function addPageLink(label, page, extraClass) {
+    const link = document.createElement('a');
+    const url = new URL(window.location.href);
+
+    if (page === 1) url.searchParams.delete('page');
+    else url.searchParams.set('page', String(page));
+
+    link.href = url.pathname + url.search + url.hash;
+    link.textContent = label;
+    if (extraClass) link.className = extraClass;
+
+    if (page === currentPage) {
+      link.setAttribute('aria-current', 'page');
+      link.setAttribute('aria-label', '현재 페이지 ' + page);
+    } else {
+      link.setAttribute('aria-label', page + '페이지로 이동');
+    }
+
+    link.addEventListener('click', function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      currentPage = page;
+      if (page === 1) url.searchParams.delete('page');
+      else url.searchParams.set('page', String(page));
+      window.history.pushState({}, '', url);
+      render();
+      archive.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    pager.appendChild(link);
+  }
+
+  function render() {
+    const totalPages = pageCount();
+    currentPage = Math.min(Math.max(1, currentPage), totalPages);
+
+    const start = (currentPage - 1) * pageSize;
+    const visible = new Set(filteredCards.slice(start, start + pageSize));
+    cards.forEach(card => { card.hidden = !visible.has(card); });
+    pager.replaceChildren();
+
+    if (totalPages > 1) {
+      if (currentPage > 1) addPageLink('‹', currentPage - 1, 'blog-pagination__arrow');
+      for (let page = 1; page <= totalPages; page++) addPageLink(String(page), page);
+      if (currentPage < totalPages) addPageLink('›', currentPage + 1, 'blog-pagination__arrow');
+    }
+
+    if (empty) empty.hidden = filteredCards.length !== 0;
+    if (status) {
+      status.textContent = input && input.value.trim()
+        ? '검색 결과 ' + filteredCards.length + '개'
+        : '전체 ' + cards.length + '개 프로젝트';
+    }
+  }
+
+  function applySearch() {
+    const query = normalize(input.value);
+    const terms = query ? query.split(/\s+/) : [];
+
+    filteredCards = cards.filter(card => {
+      const text = normalize(card.dataset.searchText || card.textContent);
+      return terms.every(term => text.includes(term));
+    });
+
+    currentPage = 1;
+    const url = new URL(window.location.href);
+    url.searchParams.delete('page');
+    window.history.replaceState({}, '', url);
+    render();
+  }
+
+  input.addEventListener('input', applySearch);
+  window.addEventListener('popstate', function () {
+    currentPage = Math.max(1, Number(new URLSearchParams(window.location.search).get('page')) || 1);
+    render();
+  });
+
+  render();
+})();
+</script>

@@ -7,17 +7,7 @@ redirect_from:
   - /about.html
 ---
 
-<h1 class="home-title">도시공간과 데이터로 도시의 변화를 탐구합니다</h1>
-
-<p class="home-intro">URBANHIVE_LAB은 건축과 도시계획을 바탕으로 도시가 변화하는 방식과 그 속에서 살아가는 사람들의 일상에 주목합니다. 공간에 관한 다양한 질문을 연구와 교육으로 연결하고, 더 나은 생활환경을 위한 가능성을 모색하는 연구실을 지향합니다. 이 홈페이지는 이러한 탐구의 과정과 결과를 기록하고 공유하기 위한 공간입니다.</p>
-
-<nav class="home-section-nav" aria-label="홈페이지 주요 내용">
-  <a href="#research-overview">연구 개요</a>
-  <a href="#research-interests">연구 분야</a>
-  <a href="#research-methods">연구 방법</a>
-  <a href="#research-questions">연구 질문</a>
-  <a href="#lab-activities">연구 활동</a>
-</nav>
+URBANHIVE_LAB은 건축과 도시계획을 바탕으로 도시가 변화하는 방식과 그 속에서 살아가는 사람들의 일상에 주목합니다. 공간에 관한 다양한 질문을 연구와 교육으로 연결하고, 더 나은 생활환경을 위한 가능성을 모색하는 연구실을 지향합니다. 이 홈페이지는 이러한 탐구의 과정과 결과를 기록하고 공유하기 위한 공간입니다.
 
 ## Research Overview
 
