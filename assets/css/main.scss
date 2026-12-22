@@ -427,9 +427,10 @@ body {
   cursor: pointer;
 }
 #main .page:not(.record-detail) .page__content {
+  font-size: var(--record-body-size);
+  line-height: var(--record-body-leading);
   word-break: keep-all;
   overflow-wrap: break-word;
-  line-height: 1.75;
 }
 #main .archive-intro {
   word-break: keep-all;
@@ -496,11 +497,16 @@ body {
     margin: 0;
     padding: 0;
   }
-  #main:has(> .sidebar) > .archive {
-    max-width: 880px;
-  }
-  #main:has(> .sidebar) > .page {
+  /* Keep all content pages on the same reading measure. */
+  #main:has(> .sidebar) > .archive,
+  #main:has(> .sidebar) > .page,
+  #main:has(> .sidebar) > .page__related {
     max-width: 820px;
+  }
+
+  /* Align the masthead's right edge with the main reading column. */
+  .masthead__menu {
+    width: min(100%, calc(205px + clamp(1.65rem, 3.5vw, 3rem) + 820px));
   }
 }
 @media (max-width: 924px) {
@@ -724,7 +730,9 @@ body {
 }
 
 /* The shared search field indicates focus with its underline. */
-#main .archive-search input:focus {
+#main .archive-search input:focus,
+#main input[type="search"]:focus,
+#main input[type="search"]:focus-visible {
   outline: none;
   box-shadow: none;
 }
