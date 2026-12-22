@@ -12,10 +12,14 @@ redirect_from:
 <p class="archive-intro">도시공간, 연구 방법 및 데이터 활용에 관한 연구 노트를 최신순으로 정리했습니다. 제목과 요약을 통해 관심 있는 주제를 찾아보세요.</p>
 
 <section class="blog-archive" data-blog-archive data-page-size="6" aria-label="블로그 게시물">
-  <div class="blog-archive__tools">
-    <label class="sr-only" for="blog-search">블로그 검색</label>
-    <input id="blog-search" class="blog-archive__search" type="search" placeholder="제목·주제·요약·본문 검색" autocomplete="off">
-    <span class="blog-archive__status" data-blog-status role="status" aria-live="polite"></span>
+  <div class="archive-search" data-archive-search>
+    <div class="archive-search__field">
+      <i class="fas fa-search" aria-hidden="true"></i>
+      <label class="sr-only" for="blog-search">블로그 검색</label>
+      <input type="search" id="blog-search" placeholder="제목·내용 검색" autocomplete="off">
+      <button type="button" class="archive-search__clear" aria-label="검색 지우기" hidden><i class="fas fa-times" aria-hidden="true"></i></button>
+    </div>
+    <span class="archive-search__status" role="status" aria-live="polite"></span>
   </div>
 
   <div class="blog-grid" data-blog-grid>
@@ -44,6 +48,7 @@ redirect_from:
   const cards = Array.from(grid.querySelectorAll('[data-blog-card]'));
   const pager = archive.querySelector('[data-blog-pagination]');
   const input = archive.querySelector('#blog-search');
+  const clear = archive.querySelector('.archive-search__clear');
   const status = archive.querySelector('[data-blog-status]');
   const empty = archive.querySelector('[data-blog-empty]');
   const pageSize = Math.max(1, Number(archive.dataset.pageSize) || 6);
@@ -93,9 +98,12 @@ redirect_from:
     }
 
     if (empty) empty.hidden = filteredCards.length !== 0;
-    if (status) status.textContent = input && input.value.trim()
-      ? '검색 결과 ' + filteredCards.length + '개'
-      : '전체 ' + cards.length + '개 게시물';
+    if (status) status.textContent = !input.value.trim()
+      ? ''
+      : filteredCards.length
+        ? '검색 결과 ' + filteredCards.length + '개'
+        : '검색 결과가 없습니다.';
+    if (clear) clear.hidden = !input.value;
   }
 
   function applySearch() {
@@ -113,6 +121,20 @@ redirect_from:
   }
 
   input.addEventListener('input', applySearch);
+  if (clear) {
+    clear.addEventListener('click', function () {
+      input.value = '';
+      applySearch();
+      input.focus();
+    });
+  }
+  input.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && input.value) {
+      event.preventDefault();
+      input.value = '';
+      applySearch();
+    }
+  });
   window.addEventListener('popstate', function () {
     currentPage = Math.max(1, Number(new URLSearchParams(window.location.search).get('page')) || 1);
     render();

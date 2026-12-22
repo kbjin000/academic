@@ -10,11 +10,15 @@ author_profile: true
 {% include base_path %}
 {% assign projects = site.portfolio | sort: "date" | reverse %}
 
-<section class="portfolio-archive" data-portfolio-archive data-page-size="5" aria-label="연구 프로젝트 목록">
-  <div class="portfolio-archive__tools">
-    <label class="sr-only" for="portfolio-search">프로젝트 검색</label>
-    <input id="portfolio-search" class="portfolio-archive__search" type="search" placeholder="프로젝트명·기관·기간·내용 검색" autocomplete="off">
-    <span class="portfolio-archive__status" data-portfolio-status role="status" aria-live="polite"></span>
+<section class="portfolio-archive" data-portfolio-archive data-page-size="6" aria-label="연구 프로젝트 목록">
+  <div class="archive-search" data-archive-search>
+    <div class="archive-search__field">
+      <i class="fas fa-search" aria-hidden="true"></i>
+      <label class="sr-only" for="portfolio-search">프로젝트 검색</label>
+      <input type="search" id="portfolio-search" placeholder="제목·내용 검색" autocomplete="off">
+      <button type="button" class="archive-search__clear" aria-label="검색 지우기" hidden><i class="fas fa-times" aria-hidden="true"></i></button>
+    </div>
+    <span class="archive-search__status" role="status" aria-live="polite"></span>
   </div>
 
   <div class="portfolio-grid" data-portfolio-grid>
@@ -56,9 +60,10 @@ author_profile: true
   const cards = Array.from(grid.querySelectorAll('[data-portfolio-card]'));
   const pager = archive.querySelector('[data-portfolio-pagination]');
   const input = archive.querySelector('#portfolio-search');
+  const clear = archive.querySelector('.archive-search__clear');
   const status = archive.querySelector('[data-portfolio-status]');
   const empty = archive.querySelector('[data-portfolio-empty]');
-  const pageSize = Math.max(1, Number(archive.dataset.pageSize) || 5);
+  const pageSize = Math.max(1, Number(archive.dataset.pageSize) || 6);
   let currentPage = Math.max(1, Number(new URLSearchParams(window.location.search).get('page')) || 1);
   let filteredCards = cards.slice();
 
@@ -116,11 +121,12 @@ author_profile: true
     }
 
     if (empty) empty.hidden = filteredCards.length !== 0;
-    if (status) {
-      status.textContent = input && input.value.trim()
+    if (status) status.textContent = !input.value.trim()
+      ? ''
+      : filteredCards.length
         ? '검색 결과 ' + filteredCards.length + '개'
-        : '전체 ' + cards.length + '개 프로젝트';
-    }
+        : '검색 결과가 없습니다.';
+    if (clear) clear.hidden = !input.value;
   }
 
   function applySearch() {
@@ -140,6 +146,20 @@ author_profile: true
   }
 
   input.addEventListener('input', applySearch);
+  if (clear) {
+    clear.addEventListener('click', function () {
+      input.value = '';
+      applySearch();
+      input.focus();
+    });
+  }
+  input.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && input.value) {
+      event.preventDefault();
+      input.value = '';
+      applySearch();
+    }
+  });
   window.addEventListener('popstate', function () {
     currentPage = Math.max(1, Number(new URLSearchParams(window.location.search).get('page')) || 1);
     render();
