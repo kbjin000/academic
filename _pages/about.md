@@ -19,10 +19,6 @@ redirect_from:
         <a href="{{ '/portfolio/' | relative_url }}">프로젝트 보기 <span aria-hidden="true">→</span></a>
       </div>
     </div>
-    <figure class="home-hero__visual">
-      <img src="{{ '/images/urban-spatial-analysis-map.svg' | relative_url }}" alt="도시의 가로망, 녹지, 하천과 이동 네트워크를 표현한 도시공간 분석 개념도" width="1200" height="900" fetchpriority="high">
-      <figcaption>URBAN SPATIAL ANALYSIS · CONCEPTUAL MAP</figcaption>
-    </figure>
   </section>
 
   <section class="home-section" aria-labelledby="home-interests-title">
@@ -98,13 +94,6 @@ redirect_from:
   </section>
 
   <section class="home-lead" aria-labelledby="home-lead-title">
-    <div class="home-lead__portrait">
-      {% if site.author.avatar contains "://" %}
-        <img src="{{ site.author.avatar }}" alt="{{ site.author.name | default: 'URBANHIVE_LAB 연구책임자' }}">
-      {% else %}
-        <img src="{{ site.author.avatar | prepend: '/images/' | prepend: site.baseurl }}" alt="{{ site.author.name | default: 'URBANHIVE_LAB 연구책임자' }}">
-      {% endif %}
-    </div>
     <div class="home-lead__content">
       <p class="home-eyebrow">PRINCIPAL INVESTIGATOR</p>
       <h2 id="home-lead-title">연구책임자 소개</h2>

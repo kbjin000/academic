@@ -1381,3 +1381,41 @@ body a.skip-link:focus {
 }
 .publication-bibtex-panel code { font: inherit; }
 .home-publication-card__venue p { margin: 0; }
+
+
+/* Homepage text-first layout: remove visual columns and align copy consistently. */
+.home-hero {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+.home-hero__copy {
+  width: 100%;
+  max-width: 820px;
+  margin: 0;
+  text-align: left;
+}
+.home-hero__summary {
+  max-width: 48rem;
+  margin-left: 0;
+  margin-right: 0;
+  text-align: left;
+}
+.home-hero__links {
+  justify-content: flex-start;
+}
+.home-lead {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+.home-lead__content {
+  width: 100%;
+  max-width: 820px;
+  margin: 0;
+  text-align: left;
+}
+.home-lead__name,
+.home-lead__credentials,
+.home-lead__bio {
+  text-align: left;
+}
