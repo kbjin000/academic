@@ -2,7 +2,7 @@
 # After creating the site in Decap Turbo, replace the placeholder below with its Site ID.
 backend:
   name: turbo-github
-  turbo_site_id: "REPLACE_WITH_TURBO_SITE_ID"
+  turbo_site_id: "e298cffb-404b-4d70-ba0c-da1fa9736d3b"
   branch: master
 
 site_url: "https://kbjin000.github.io/academic"
